@@ -1,0 +1,33 @@
+dataset:
+  hf_repo: "EiffL/AstroCLIP"
+  split: "train"
+  streaming: true
+  n_pilot_samples: 2000
+  cutout_size: 144
+  bands: ["g", "r", "z"]
+
+injection:
+  seed: 42
+  snr_levels: [5, 10, 20, 50]
+  radial_offsets_px: [0, 18, 40]
+  classes:
+    - "null_star"
+    - "monochromatic_r_flash"
+    - "impossible_color"
+    - "offcenter_geometric_cluster"
+
+models:
+  - name: "dinov2_vitb14"
+    family: "generalist_ssl"
+  - name: "astrodino"
+    family: "astronomy_ssl"
+  - name: "astroclip"
+    family: "astronomy_contrastive"
+  - name: "aion_base"
+    family: "astronomy_omnimodal"
+  - name: "zoobot_convnext"
+    family: "astronomy_supervised"
+
+evaluation:
+  top_k: [20, 50, 100]
+  scorers: ["knn", "isolation_forest"]

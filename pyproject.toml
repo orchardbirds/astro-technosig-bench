@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astro-technosig-bench"
+version = "0.1.0"
+description = "Controlled synthetic injection and sensitivity benchmark for optical technosignature anomaly detection in astronomy foundation models."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "datasets>=2.19",
+    "huggingface-hub>=0.23",
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "astropy>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "ipykernel>=6.29",
+]
+models = [
+    "timm>=1.0",
+    "transformers>=4.41",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
