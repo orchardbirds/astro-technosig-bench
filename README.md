@@ -2,6 +2,8 @@
 
 A controlled, physics-based synthetic injection and sensitivity benchmark for evaluating **optical technosignature & non-astrophysical anomaly detection** across astronomy and generalist vision foundation models.
 
+> **Paper Draft:** Read the full write-up with 95% bootstrap confidence intervals, methodology equations, and discussion in [**docs/paper.md**](docs/paper.md) (arXiv-ready LaTeX source in [**docs/paper.tex**](docs/paper.tex)).
+
 ## Research Question
 
 Recent astronomy foundation models (**AstroDINO**, **AstroCLIP**, **AION-1**, **Zoobot**) excel at finding *natural* astrophysical rarities (gravitational lenses, merging galaxies, active galactic nuclei) while suppressing "artifact-like" outliers in sky survey images.
