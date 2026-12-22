@@ -8,13 +8,13 @@ dataset:
 
 injection:
   seed: 42
-  snr_levels: [5, 10, 20, 50]
-  radial_offsets_px: [0, 18, 40]
+  snr_levels: [15, 40, 100, 250]
+  radial_offsets_px: [0, 20, 38]
   classes:
     - "null_star"
     - "monochromatic_r_flash"
-    - "impossible_color"
-    - "offcenter_geometric_cluster"
+    - "impossible_color_gz"
+    - "offcenter_geometric_triad"
 
 models:
   - name: "dinov2_vitb14"
