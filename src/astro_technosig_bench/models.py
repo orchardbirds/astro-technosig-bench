@@ -5,15 +5,15 @@ from __future__ import annotations
 import pickle
 import re
 from abc import ABC, abstractmethod
-from typing import Callable
+from collections.abc import Callable
 
 import numpy as np
 import timm
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 from huggingface_hub import hf_hub_download
 from timm.models.vision_transformer import VisionTransformer
+from torch import nn
 from tqdm import tqdm
 
 from astro_technosig_bench.viz import decals_grz_to_rgb
