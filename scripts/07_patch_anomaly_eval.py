@@ -180,6 +180,7 @@ def save_qualitative_heatmaps(
     inj_maps: np.ndarray,
     records: list[dict],
     out_png: Path,
+    crop_size: int = 144,
 ) -> None:
     """Save a visual grid of real vs. injected cutouts + PatchCore anomaly heatmaps."""
     show_specs = [
@@ -190,6 +191,7 @@ def save_qualitative_heatmaps(
         ("offcenter_geometric_triad", 100.0),
         ("null_star", 100.0),
     ]
+    off = (152 - crop_size) // 2
     fig, axes = plt.subplots(len(show_specs), 3, figsize=(9.5, 16.5), dpi=150)
     for row_i, (cls, snr) in enumerate(show_specs):
         rec = next(r for r in records if r["injection_class"] == cls and r["snr"] == snr)
@@ -197,27 +199,27 @@ def save_qualitative_heatmaps(
         bi = rec["base_index"]
         y0, x0 = rec["center_yx"]
 
-        orig_rgb = decals_grz_to_rgb(real_images[bi])[4:148, 4:148]
-        inj_rgb = decals_grz_to_rgb(inj_images[ir])[4:148, 4:148]
+        orig_rgb = decals_grz_to_rgb(real_images[bi])[off : off + crop_size, off : off + crop_size]
+        inj_rgb = decals_grz_to_rgb(inj_images[ir])[off : off + crop_size, off : off + crop_size]
         amap = inj_maps[ir]
 
         axes[row_i, 0].imshow(orig_rgb, origin="lower")
         axes[row_i, 0].set_ylabel(f"{cls}\n(SNR={int(snr)})", fontsize=9, fontweight="bold")
 
         axes[row_i, 1].imshow(inj_rgb, origin="lower")
-        circ = plt.Circle((x0 - 4, y0 - 4), radius=10, fill=False, edgecolor="yellow", lw=1.0, ls="--")
+        circ = plt.Circle((x0 - off, y0 - off), radius=10, fill=False, edgecolor="yellow", lw=1.0, ls="--")
         axes[row_i, 1].add_patch(circ)
 
         axes[row_i, 2].imshow(inj_rgb, origin="lower")
         axes[row_i, 2].imshow(
             amap,
             origin="lower",
-            extent=[0, 144, 0, 144],
+            extent=[0, crop_size, 0, crop_size],
             cmap="inferno",
             alpha=0.55,
             interpolation="bilinear",
         )
-        axes[row_i, 2].plot(x0 - 4, y0 - 4, marker="+", color="cyan", markersize=10, mew=1.5)
+        axes[row_i, 2].plot(x0 - off, y0 - off, marker="+", color="cyan", markersize=10, mew=1.5)
 
     for c_i, title in enumerate(["Original DECaLS", "Injected Cutout", f"{model_name} Patch Heatmap"]):
         axes[0, c_i].set_title(title, fontsize=10, fontweight="bold")
@@ -269,7 +271,8 @@ def main() -> None:
 
     for model_name in args.models:
         t0 = time.perf_counter()
-        bs = 16 if model_name == "aion_base" else args.batch_size
+        bs = min(args.batch_size, 8) if model_name == "aion_base" else args.batch_size
+        crop_sz = 96 if model_name == "aion_base" else 144
         embedder = build_embedder(model_name, device=device)
 
         bank, grid_hw = build_memory_bank(
@@ -295,6 +298,7 @@ def main() -> None:
             inj_maps=inj_maps,
             records=records,
             out_png=args.out_dir / f"heatmaps_{model_name}.png",
+            crop_size=crop_sz,
         )
 
         # Save raw scores so we can re-analyze without re-running inference
@@ -320,7 +324,7 @@ def main() -> None:
 
                 max_m = compute_retrieval_metrics(bg_max, inj_max[inj_rows])
                 top3_m = compute_retrieval_metrics(bg_top3, inj_top3[inj_rows])
-                loc_acc = compute_localization_accuracy(inj_maps[inj_rows], centers)
+                loc_acc = compute_localization_accuracy(inj_maps[inj_rows], centers, crop_size=crop_sz)
 
                 m_res["cells"][cls][str(int(snr))] = {  # type: ignore[index]
                     "max_patch": max_m,

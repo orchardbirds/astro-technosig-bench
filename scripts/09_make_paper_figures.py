@@ -19,8 +19,8 @@ def main() -> None:
     patch_res = json.loads((root / "outputs/phase5_patch/patch_results.json").read_text())
     offset_res = json.loads((root / "outputs/phase5_offset_ablation/offset_ablation_results.json").read_text())
     classical_res = json.loads(
-        (root / "outputs/phase6_hardening/classical_and_controls.json").read_text()
-    )["classical_baseline"]
+        (root / "outputs/phase6_hardening/polish_controls.json").read_text()
+    )["classical_color_simplex"]
 
     classes = [
         "null_star",
@@ -57,7 +57,7 @@ def main() -> None:
         "aion_base",
         "zoobot_convnext_nano",
     ]
-    patch_models = ["dinov2_vitb14", "astrodino", "zoobot_convnext_nano"]
+    patch_models = ["dinov2_vitb14", "astrodino", "aion_base", "zoobot_convnext_nano"]
 
     # ------------------------------------------------------------------
     # Fig 1: Global 5-Rung Ladder vs. Spatial Patch-Token + Classical Baseline
@@ -66,8 +66,8 @@ def main() -> None:
     fig, axes = plt.subplots(1, 4, figsize=(18.5, 4.9), dpi=180, sharey=True)
 
     for ax, cls in zip(axes, classes):
-        # Classical matched-filter color baseline
-        c_ys = [classical_res[str(s)][cls]["raw_bg"]["auroc"] for s in snrs]
+        # Unsupervised Classical Photometric Color-Simplex baseline
+        c_ys = [classical_res[str(s)][cls]["bg500"]["auroc"] for s in snrs]
         ax.plot(snrs, c_ys, linestyle="-.", marker="x", lw=1.7, ms=5.5, color="#333333", alpha=0.85)
 
         for m in model_order:
@@ -120,7 +120,7 @@ def main() -> None:
             legend_labels.append(f"{name} (Patch)")
         elif m == "astroclip":
             legend_handles.append(Line2D([0], [0], color="#333333", ls="-.", marker="x", lw=1.7, ms=5.5))
-            legend_labels.append("Classical (Matched Filter)")
+            legend_labels.append("Classical (Color Simplex)")
         else:
             legend_handles.append(Line2D([0], [0], color="none"))
             legend_labels.append("")
