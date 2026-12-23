@@ -18,6 +18,9 @@ def main() -> None:
     global_res = json.loads((root / "outputs/phase4_results/benchmark_results.json").read_text())
     patch_res = json.loads((root / "outputs/phase5_patch/patch_results.json").read_text())
     offset_res = json.loads((root / "outputs/phase5_offset_ablation/offset_ablation_results.json").read_text())
+    classical_res = json.loads(
+        (root / "outputs/phase6_hardening/classical_and_controls.json").read_text()
+    )["classical_baseline"]
 
     classes = [
         "null_star",
@@ -33,7 +36,6 @@ def main() -> None:
     }
     snrs = [15, 40, 100, 250]
 
-    # Consistent palette and model names across all figures
     model_colors = {
         "dinov2_vitb14": "#1f77b4",
         "astrodino": "#2ca02c",
@@ -58,12 +60,16 @@ def main() -> None:
     patch_models = ["dinov2_vitb14", "astrodino", "zoobot_convnext_nano"]
 
     # ------------------------------------------------------------------
-    # Fig 1: Global 5-Rung Ladder vs. Spatial Patch-Token (PatchCore)
+    # Fig 1: Global 5-Rung Ladder vs. Spatial Patch-Token + Classical Baseline
     # ------------------------------------------------------------------
     plt.rcParams.update({"font.size": 10})
     fig, axes = plt.subplots(1, 4, figsize=(18.5, 4.9), dpi=180, sharey=True)
 
     for ax, cls in zip(axes, classes):
+        # Classical matched-filter color baseline
+        c_ys = [classical_res[str(s)][cls]["raw_bg"]["auroc"] for s in snrs]
+        ax.plot(snrs, c_ys, linestyle="-.", marker="x", lw=1.7, ms=5.5, color="#333333", alpha=0.85)
+
         for m in model_order:
             ys = [global_res[m]["cells"][cls][str(s)]["knn"]["auroc"] for s in snrs]
             ax.plot(
@@ -100,24 +106,21 @@ def main() -> None:
 
     axes[0].set_ylabel("Anomaly Detection AUROC\n(Held-out Real N=500 vs. Injected N=100)")
 
-    # Build a clean 2-row x 5-column aligned legend:
-    # Row 1 = Global embeddings, Row 2 = Spatial patch tokens directly below matching model
-    # (Matplotlib fills legends column-first, so append (global, patch_or_blank) per column)
+    # Clean 2-row x 5-column aligned legend + Classical baseline in row 2 col 3
     legend_handles = []
     legend_labels = []
     for m in model_order:
         col = model_colors[m]
         name = model_names[m]
-        legend_handles.append(
-            Line2D([0], [0], color=col, ls="-", marker="o", lw=2.0, ms=5.5)
-        )
+        legend_handles.append(Line2D([0], [0], color=col, ls="-", marker="o", lw=2.0, ms=5.5))
         legend_labels.append(f"{name} (Global)")
 
         if m in patch_models:
-            legend_handles.append(
-                Line2D([0], [0], color=col, ls="--", marker="^", lw=2.3, ms=6.5)
-            )
+            legend_handles.append(Line2D([0], [0], color=col, ls="--", marker="^", lw=2.3, ms=6.5))
             legend_labels.append(f"{name} (Patch)")
+        elif m == "astroclip":
+            legend_handles.append(Line2D([0], [0], color="#333333", ls="-.", marker="x", lw=1.7, ms=5.5))
+            legend_labels.append("Classical (Matched Filter)")
         else:
             legend_handles.append(Line2D([0], [0], color="none"))
             legend_labels.append("")
@@ -130,7 +133,7 @@ def main() -> None:
         bbox_to_anchor=(0.5, -0.14),
         frameon=True,
         fontsize=9.2,
-        columnspacing=1.4,
+        columnspacing=1.3,
     )
     fig.suptitle(
         "Optical Technosignature Sensitivity Across the Specialization Ladder: Global vs. Spatial Patch Scoring",
@@ -231,9 +234,13 @@ def main() -> None:
     fig3.savefig(fig_dir / "fig3_offset_mechanism_ablation.png", bbox_inches="tight")
     plt.close(fig3)
 
+    # Fig 4: AstroDINO Patch Heatmaps; Fig 5: AION-1 Codec Signal Erasure
     src_hm = root / "outputs/phase5_patch/heatmaps_astrodino.png"
     if src_hm.exists():
         (fig_dir / "fig4_patch_heatmaps_astrodino.png").write_bytes(src_hm.read_bytes())
+    src_aion = root / "outputs/phase6_hardening/aion_codec_reconstruction.png"
+    if src_aion.exists():
+        (fig_dir / "fig5_aion_codec_erasure.png").write_bytes(src_aion.read_bytes())
 
     print(f"Saved all publication figures to {fig_dir}")
 
