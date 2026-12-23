@@ -250,31 +250,58 @@ To rule out parameter-scale confounds, preprocessing differences, background-spl
 
 ## References
 
-* Brzycki, B., Siemion, A. P. V., de Pater, I., et al. (2022). Setigen: Simulating Radio Technosignatures for the Search for Extraterrestrial Intelligence. The Astronomical Journal, 163(5), 222.
-* Davenport, J. R. A., et al. (2025). Technosignature Searches of Interstellar Objects. arXiv:2508.16825.
-* DESI Collaboration, Adame, A. G., Aguilar, J., et al. (2024). The Early Data Release of the Dark Energy Spectroscopic Instrument. The Astronomical Journal, 168(2), 58.
-* Dey, A., Schlegel, D. J., Lang, D., et al. (2019). Overview of the DESI Legacy Imaging Surveys. The Astronomical Journal, 157(5), 168.
-* Duev, D. A., Mahabal, A., Masci, F. J., et al. (2019). Real-bogus classification for the Zwicky Transient Facility using deep learning. Monthly Notices of the Royal Astronomical Society, 489(3), 3582–3590.
-* Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., & Wichmann, F. A. (2020). Shortcut learning in deep neural networks. Nature Machine Intelligence, 2, 665–673.
-* Gómez, P., Ruhberg, L. E., Nardone, M. T., & O'Ryan, D. (2025). AnomalyMatch: Discovering Rare Objects of Interest with Semi-supervised and Active Learning. arXiv:2505.03509.
-* Ivezić, Ž., Kahn, S. M., Tyson, J. A., et al. (2019). LSST: From Science Drivers to Reference Design and Anticipated Data Products. The Astrophysical Journal, 873(2), 111.
-* Lesnikowski, A., Bickel, V. T., & Angerhausen, D. (2020). Unsupervised Distribution Learning for Lunar Surface Anomaly Detection. arXiv:2001.04634.
-* Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation Forest. Proceedings of the Eighth IEEE International Conference on Data Mining (ICDM), 413–422.
-* Lochner, M., & Bassett, B. A. (2021). Astronomaly: Personalised active anomaly detection in astronomical data. Astronomy and Computing, 36, 100481.
-* Lupton, R., Blanton, M. R., Fekete, G., Hogg, D. W., O'Mullane, W., Szalay, A., & Wherry, N. (2004). Preparing Red-Green-Blue Images from CCD Data. Publications of the Astronomical Society of the Pacific, 116(816), 133–137.
-* Ma, P. X., Ng, C., Rizk, L., et al. (2023). A deep-learning search for technosignatures of 820 nearby stars. Nature Astronomy, 7, 492–502.
-* Moffat, A. F. J. (1969). A Theoretical Investigation of Focal Stellar Images in the Photographic Emulsion and Application to Photographic Photometry. Astronomy and Astrophysics, 3, 455–461.
-* Oquab, M., Darcet, T., Moutakanni, T., et al. (2024). DINOv2: Learning Robust Visual Features without Supervision. Transactions on Machine Learning Research (TMLR).
-* O'Ryan, D., & Gómez, P. (2025). Identifying Astrophysical Anomalies in 99.6 Million Cutouts from the Hubble Legacy Archive Using AnomalyMatch. arXiv:2505.03508.
-* Parker, L., Lanusse, F., Golkar, S., et al. (2024). AstroCLIP: A Cross-Modal Foundation Model for Galaxies. Monthly Notices of the Royal Astronomical Society, 531(4), 4990–5011 (arXiv:2310.03024).
-* Parker, L., Lanusse, F., Shen, J., et al. (2025). AION-1: Omnimodal Foundation Model for Astronomical Sciences. arXiv:2510.17960.
-* Ronceray, M., Huertas-Company, M., Chanson, A., Siudek, M., Preto, A., Smith, M. J., Zoubian, J., & Bonini, C. (2026). Benchmarking Foundation Models for Unsupervised Discovery in Large Multimodal Astrophysical Datasets. ICLR 2026 Workshop on Foundation Models for Science (FM4Science).
-* Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., & Gehler, P. (2022). Towards Total Recall in Industrial Anomaly Detection. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 14318–14328.
-* Sheikh, S. Z. (2020). Nine axes of merit for technosignature searches. International Journal of Astrobiology, 19(3), 237–243.
-* Smith, M. J., Roberts, R. J., Angeloudi, E., & Huertas-Company, M. (2024). AstroPT: Scaling Large Observation Models for Astronomy. arXiv:2405.14930.
-* Suazo, M., Zackrisson, E., Mahto, P. K., et al. (2024). Project Hephaistos – II. Dyson sphere candidates from Gaia DR3, 2MASS, and WISE. Monthly Notices of the Royal Astronomical Society, 531(1), 695–707.
-* Sun, Y., Ming, Y., Zhu, X., & Li, Y. (2022). Out-of-Distribution Detection with Deep Nearest Neighbors. Proceedings of the 39th International Conference on Machine Learning (ICML), PMLR 162, 20827–20840.
-* Tellis, N. K., & Marcy, G. W. (2017). A Search for Laser Emission with Megawatt Thresholds from 5600 FGKM Stars. The Astronomical Journal, 153(6), 251.
-* Villarroel, B., Soodla, J., Comerón, S., et al. (2020). The Vanishing & Appearing Sources during a Century of Observations Project. I. USNO Objects Missing in Modern Sky Surveys and Follow-up Observations of a "Missing Star". The Astronomical Journal, 159(1), 8.
-* Walmsley, M., Lintott, C., Géron, T., et al. (2022). Galaxy Zoo DECaLS: Detailed visual morphology measurements from volunteers and deep learning for 314,000 galaxies. Monthly Notices of the Royal Astronomical Society, 509(3), 3966–3988.
-* Wright, J. T., Kanodia, S., & Lubar, E. G. (2018). How Much SETI Has Been Done? Finding Needles in the n-Dimensional Cosmic Haystack. The Astronomical Journal, 156(6), 260.
+Brzycki, B., Siemion, A. P. V., de Pater, I., et al. (2022). Setigen: Simulating Radio Technosignatures for the Search for Extraterrestrial Intelligence. *The Astronomical Journal*, 163(5), 222.
+
+Davenport, J. R. A., et al. (2025). Technosignature Searches of Interstellar Objects. *arXiv preprint* arXiv:2508.16825.
+
+DESI Collaboration, Adame, A. G., Aguilar, J., et al. (2024). The Early Data Release of the Dark Energy Spectroscopic Instrument. *The Astronomical Journal*, 168(2), 58.
+
+Dey, A., Schlegel, D. J., Lang, D., et al. (2019). Overview of the DESI Legacy Imaging Surveys. *The Astronomical Journal*, 157(5), 168.
+
+Duev, D. A., Mahabal, A., Masci, F. J., et al. (2019). Real-bogus classification for the Zwicky Transient Facility using deep learning. *Monthly Notices of the Royal Astronomical Society*, 489(3), 3582–3590.
+
+Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., & Wichmann, F. A. (2020). Shortcut learning in deep neural networks. *Nature Machine Intelligence*, 2, 665–673.
+
+Gómez, P., Ruhberg, L. E., Nardone, M. T., & O'Ryan, D. (2025). AnomalyMatch: Discovering Rare Objects of Interest with Semi-supervised and Active Learning. *arXiv preprint* arXiv:2505.03509.
+
+Ivezić, Ž., Kahn, S. M., Tyson, J. A., et al. (2019). LSST: From Science Drivers to Reference Design and Anticipated Data Products. *The Astrophysical Journal*, 873(2), 111.
+
+Lesnikowski, A., Bickel, V. T., & Angerhausen, D. (2020). Unsupervised Distribution Learning for Lunar Surface Anomaly Detection. *arXiv preprint* arXiv:2001.04634.
+
+Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation Forest. *Proceedings of the Eighth IEEE International Conference on Data Mining (ICDM)*, 413–422.
+
+Lochner, M., & Bassett, B. A. (2021). Astronomaly: Personalised active anomaly detection in astronomical data. *Astronomy and Computing*, 36, 100481.
+
+Lupton, R., Blanton, M. R., Fekete, G., Hogg, D. W., O'Mullane, W., Szalay, A., & Wherry, N. (2004). Preparing Red-Green-Blue Images from CCD Data. *Publications of the Astronomical Society of the Pacific*, 116(816), 133–137.
+
+Ma, P. X., Ng, C., Rizk, L., et al. (2023). A deep-learning search for technosignatures of 820 nearby stars. *Nature Astronomy*, 7, 492–502.
+
+Moffat, A. F. J. (1969). A Theoretical Investigation of Focal Stellar Images in the Photographic Emulsion and Application to Photographic Photometry. *Astronomy and Astrophysics*, 3, 455–461.
+
+Oquab, M., Darcet, T., Moutakanni, T., et al. (2024). DINOv2: Learning Robust Visual Features without Supervision. *Transactions on Machine Learning Research (TMLR)*.
+
+O'Ryan, D., & Gómez, P. (2025). Identifying Astrophysical Anomalies in 99.6 Million Cutouts from the Hubble Legacy Archive Using AnomalyMatch. *arXiv preprint* arXiv:2505.03508.
+
+Parker, L., Lanusse, F., Golkar, S., et al. (2024). AstroCLIP: A Cross-Modal Foundation Model for Galaxies. *Monthly Notices of the Royal Astronomical Society*, 531(4), 4990–5011 (arXiv:2310.03024).
+
+Parker, L., Lanusse, F., Shen, J., et al. (2025). AION-1: Omnimodal Foundation Model for Astronomical Sciences. *arXiv preprint* arXiv:2510.17960.
+
+Ronceray, M., Huertas-Company, M., Chanson, A., Siudek, M., Preto, A., Smith, M. J., Zoubian, J., & Bonini, C. (2026). Benchmarking Foundation Models for Unsupervised Discovery in Large Multimodal Astrophysical Datasets. *ICLR 2026 Workshop on Foundation Models for Science (FM4Science)*.
+
+Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., & Gehler, P. (2022). Towards Total Recall in Industrial Anomaly Detection. *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 14318–14328.
+
+Sheikh, S. Z. (2020). Nine axes of merit for technosignature searches. *International Journal of Astrobiology*, 19(3), 237–243.
+
+Smith, M. J., Roberts, R. J., Angeloudi, E., & Huertas-Company, M. (2024). AstroPT: Scaling Large Observation Models for Astronomy. *arXiv preprint* arXiv:2405.14930.
+
+Suazo, M., Zackrisson, E., Mahto, P. K., et al. (2024). Project Hephaistos – II. Dyson sphere candidates from Gaia DR3, 2MASS, and WISE. *Monthly Notices of the Royal Astronomical Society*, 531(1), 695–707.
+
+Sun, Y., Ming, Y., Zhu, X., & Li, Y. (2022). Out-of-Distribution Detection with Deep Nearest Neighbors. *Proceedings of the 39th International Conference on Machine Learning (ICML)*, PMLR 162, 20827–20840.
+
+Tellis, N. K., & Marcy, G. W. (2017). A Search for Laser Emission with Megawatt Thresholds from 5600 FGKM Stars. *The Astronomical Journal*, 153(6), 251.
+
+Villarroel, B., Soodla, J., Comerón, S., et al. (2020). The Vanishing & Appearing Sources during a Century of Observations Project. I. USNO Objects Missing in Modern Sky Surveys and Follow-up Observations of a "Missing Star". *The Astronomical Journal*, 159(1), 8.
+
+Walmsley, M., Lintott, C., Géron, T., et al. (2022). Galaxy Zoo DECaLS: Detailed visual morphology measurements from volunteers and deep learning for 314,000 galaxies. *Monthly Notices of the Royal Astronomical Society*, 509(3), 3966–3988.
+
+Wright, J. T., Kanodia, S., & Lubar, E. G. (2018). How Much SETI Has Been Done? Finding Needles in the n-Dimensional Cosmic Haystack. *The Astronomical Journal*, 156(6), 260.
