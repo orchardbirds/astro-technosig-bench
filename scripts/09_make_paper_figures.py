@@ -1,4 +1,4 @@
-"""Generate clean, publication-quality figures in docs/figures/ for GitHub README and write-up."""
+"""Generate clean, publication-quality figures in docs/figures/ with uniform legend labeling."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.lines import Line2D
 
 
 def main() -> None:
@@ -32,32 +33,60 @@ def main() -> None:
     }
     snrs = [15, 40, 100, 250]
 
+    # Consistent palette and model names across all figures
+    model_colors = {
+        "dinov2_vitb14": "#1f77b4",
+        "astrodino": "#2ca02c",
+        "astroclip": "#9467bd",
+        "aion_base": "#e377c2",
+        "zoobot_convnext_nano": "#bcbd22",
+    }
+    model_names = {
+        "dinov2_vitb14": "DINOv2",
+        "astrodino": "AstroDINO",
+        "astroclip": "AstroCLIP",
+        "aion_base": "AION-1 Base",
+        "zoobot_convnext_nano": "Zoobot",
+    }
+    model_order = [
+        "dinov2_vitb14",
+        "astrodino",
+        "astroclip",
+        "aion_base",
+        "zoobot_convnext_nano",
+    ]
+    patch_models = ["dinov2_vitb14", "astrodino", "zoobot_convnext_nano"]
+
     # ------------------------------------------------------------------
     # Fig 1: Global 5-Rung Ladder vs. Spatial Patch-Token (PatchCore)
     # ------------------------------------------------------------------
     plt.rcParams.update({"font.size": 10})
-    fig, axes = plt.subplots(1, 4, figsize=(18.5, 4.8), dpi=180, sharey=True)
-
-    global_specs = [
-        ("dinov2_vitb14", "1. DINOv2 (Global CLS)", "#1f77b4", "-", "o"),
-        ("astrodino", "2. AstroDINO (Global CLS)", "#2ca02c", "-", "o"),
-        ("astroclip", "3. AstroCLIP (Contrastive)", "#9467bd", "-", "o"),
-        ("aion_base", "4. AION-1 Base (Mean Tok)", "#e377c2", "-", "o"),
-        ("zoobot_convnext_nano", "5. Zoobot (Global Pool)", "#bcbd22", "-", "o"),
-    ]
-    patch_specs = [
-        ("astrodino_patch", "AstroDINO-Patch (12x12)", "#2ca02c", "--", "^"),
-        ("zoobot_convnext_nano_patch", "Zoobot-Patch (7x7)", "#bcbd22", "--", "^"),
-        ("dinov2_vitb14_patch", "DINOv2-Patch (16x16)", "#1f77b4", "--", "^"),
-    ]
+    fig, axes = plt.subplots(1, 4, figsize=(18.5, 4.9), dpi=180, sharey=True)
 
     for ax, cls in zip(axes, classes):
-        for m, label, col, ls, mk in global_specs:
+        for m in model_order:
             ys = [global_res[m]["cells"][cls][str(s)]["knn"]["auroc"] for s in snrs]
-            ax.plot(snrs, ys, linestyle=ls, marker=mk, lw=2.0, ms=5.5, color=col, alpha=0.85, label=label)
-        for m, label, col, ls, mk in patch_specs:
-            ys = [patch_res[m]["cells"][cls][str(s)]["max_patch"]["auroc"] for s in snrs]
-            ax.plot(snrs, ys, linestyle=ls, marker=mk, lw=2.3, ms=6.5, color=col, label=label)
+            ax.plot(
+                snrs,
+                ys,
+                linestyle="-",
+                marker="o",
+                lw=2.0,
+                ms=5.5,
+                color=model_colors[m],
+                alpha=0.88,
+            )
+        for m in patch_models:
+            ys = [patch_res[f"{m}_patch"]["cells"][cls][str(s)]["max_patch"]["auroc"] for s in snrs]
+            ax.plot(
+                snrs,
+                ys,
+                linestyle="--",
+                marker="^",
+                lw=2.3,
+                ms=6.5,
+                color=model_colors[m],
+            )
 
         ax.axhline(0.5, color="gray", ls=":", lw=1.1, alpha=0.8)
         ax.set_xscale("log")
@@ -70,18 +99,41 @@ def main() -> None:
         ax.grid(alpha=0.25)
 
     axes[0].set_ylabel("Anomaly Detection AUROC\n(Held-out Real N=500 vs. Injected N=100)")
-    handles, labels = axes[0].get_legend_handles_labels()
+
+    # Build a clean 2-row x 5-column aligned legend:
+    # Row 1 = Global embeddings, Row 2 = Spatial patch tokens directly below matching model
+    # (Matplotlib fills legends column-first, so append (global, patch_or_blank) per column)
+    legend_handles = []
+    legend_labels = []
+    for m in model_order:
+        col = model_colors[m]
+        name = model_names[m]
+        legend_handles.append(
+            Line2D([0], [0], color=col, ls="-", marker="o", lw=2.0, ms=5.5)
+        )
+        legend_labels.append(f"{name} (Global)")
+
+        if m in patch_models:
+            legend_handles.append(
+                Line2D([0], [0], color=col, ls="--", marker="^", lw=2.3, ms=6.5)
+            )
+            legend_labels.append(f"{name} (Patch)")
+        else:
+            legend_handles.append(Line2D([0], [0], color="none"))
+            legend_labels.append("")
+
     fig.legend(
-        handles,
-        labels,
+        legend_handles,
+        legend_labels,
         loc="lower center",
-        ncol=4,
+        ncol=5,
         bbox_to_anchor=(0.5, -0.14),
         frameon=True,
-        fontsize=9,
+        fontsize=9.2,
+        columnspacing=1.4,
     )
     fig.suptitle(
-        "Optical Technosignature Sensitivity Across the Specialization Ladder: Global Pooling vs. Spatial Patch Tokens",
+        "Optical Technosignature Sensitivity Across the Specialization Ladder: Global vs. Spatial Patch Scoring",
         fontsize=13,
         fontweight="bold",
         y=1.01,
@@ -95,9 +147,18 @@ def main() -> None:
     # ------------------------------------------------------------------
     fig2, axes2 = plt.subplots(1, 4, figsize=(18.5, 4.5), dpi=180, sharey=True)
     for ax, cls in zip(axes2, classes):
-        for m, label, col, ls, mk in global_specs:
+        for m in model_order:
             ys = [global_res[m]["cells"][cls][str(s)]["normalized_delta_z"] for s in snrs]
-            ax.plot(snrs, ys, linestyle="-", marker="s", lw=2.2, ms=5.5, color=col, label=label)
+            ax.plot(
+                snrs,
+                ys,
+                linestyle="-",
+                marker="s",
+                lw=2.2,
+                ms=5.5,
+                color=model_colors[m],
+                label=f"{model_names[m]} (Global)",
+            )
         ax.set_xscale("log")
         ax.set_yscale("log")
         ax.set_xticks(snrs)
@@ -115,7 +176,7 @@ def main() -> None:
         ncol=5,
         bbox_to_anchor=(0.5, -0.10),
         frameon=True,
-        fontsize=9,
+        fontsize=9.2,
     )
     fig2.suptitle(
         "Signal Survival: Paired Embedding Shift (Δz) Before & After Injection",
@@ -130,8 +191,7 @@ def main() -> None:
     # ------------------------------------------------------------------
     # Fig 3: On-Galaxy (0 px) vs Off-Center (34 px) Mechanism Proof
     # ------------------------------------------------------------------
-    model_order = ["dinov2_vitb14", "astrodino", "astroclip", "aion_base", "zoobot_convnext_nano"]
-    short_names = ["1. DINOv2", "2. AstroDINO", "3. AstroCLIP", "4. AION-1", "5. Zoobot"]
+    short_names = [model_names[m] for m in model_order]
     ab_classes = ["null_star", "monochromatic_r_flash", "impossible_color_gz"]
 
     fig3, axes3 = plt.subplots(1, 3, figsize=(15.5, 4.6), dpi=180, sharey=True)
@@ -171,7 +231,6 @@ def main() -> None:
     fig3.savefig(fig_dir / "fig3_offset_mechanism_ablation.png", bbox_inches="tight")
     plt.close(fig3)
 
-    # Copy the crisp AstroDINO spatial heatmaps into docs/figures/ as Fig 4
     src_hm = root / "outputs/phase5_patch/heatmaps_astrodino.png"
     if src_hm.exists():
         (fig_dir / "fig4_patch_heatmaps_astrodino.png").write_bytes(src_hm.read_bytes())

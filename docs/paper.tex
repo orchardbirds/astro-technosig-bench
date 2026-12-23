@@ -6,7 +6,7 @@
 \usepackage{hyperref}
 \usepackage{microtype}
 
-\title{\textbf{Do Astronomy Foundation Models Suppress Optical Technosignatures?}\\
+\title{Do Astronomy Foundation Models Suppress Optical Technosignatures?\\
 \large A Controlled Synthetic-Injection Benchmark Across the Specialization Ladder}
 \author{Daniel Timbrell\\
 \small Code \& Reproducibility: \url{https://github.com/orchardbirds/astro-technosig-bench}}
@@ -16,74 +16,74 @@
 \maketitle
 
 \begin{abstract}
-Pretrained astronomy foundation models---including \textbf{AstroDINO}, \textbf{AstroCLIP}, \textbf{AION-1}, and \textbf{Zoobot}---are increasingly deployed for unsupervised anomaly detection in wide-field optical sky surveys. Recent evaluations on unlabeled survey data show that multimodal and domain-aligned astronomy models suppress ``artifact-like'' image outliers while surfacing natural astrophysical rarities such as gravitational lenses and active galactic nuclei. For optical technosignature discovery (SETI), however, this raises an untested risk: \emph{do the learned invariances of astronomy foundation models accidentally suppress non-astrophysical optical technosignatures alongside instrumental artifacts?}
+Pretrained astronomy foundation models---including AstroDINO \cite{parker2024astroclip}, AstroCLIP \cite{parker2024astroclip}, AION-1 \cite{parker2025aion}, and Zoobot \cite{walmsley2022zoobot}---are increasingly deployed for unsupervised anomaly detection in wide-field optical sky surveys. Recent evaluations on unlabeled survey data show that multimodal and domain-aligned astronomy models suppress artifact-like image outliers while surfacing natural astrophysical rarities such as gravitational lenses and active galactic nuclei \cite{ronceray2026euclid}. For optical technosignature discovery \cite{wright2018haystack,sheikh2020nine}, however, this raises an untested risk: \emph{do the learned invariances of astronomy foundation models accidentally suppress non-astrophysical optical technosignatures alongside instrumental artifacts?}
 
-We introduce a controlled, physics-based pixel-level injection-recovery benchmark operating strictly in linear sky-subtracted flux units (DECaLS nanomaggies) on real multi-band ($g, r, z$) cutouts from the DESI Legacy Imaging Survey (\texttt{EiffL/AstroCLIP}). We inject sub-pixel oversampled 2D Moffat-PSF sources with empirical per-cutout sky noise and DECam coadd Poisson shot noise across a \textbf{null-injection control} (\texttt{null\_star}) and three orthogonal technosignature classes---\textbf{monochromatic single-band flashes} (\texttt{monochromatic\_r\_flash}), \textbf{non-thermal impossible broadband colors} (\texttt{impossible\_color\_gz}), and \textbf{off-center geometric patterns} (\texttt{offcenter\_geometric\_triad})---swept from $\mathrm{SNR}=15$ to $250$. Across a 5-rung specialization ladder from generalist \textbf{DINOv2} to \textbf{AstroDINO}, \textbf{AstroCLIP}, \textbf{AION-1 Base}, and \textbf{Zoobot} ($N_{\mathrm{ref}}=1{,}500$, $N_{\mathrm{bg}}=500$, $N_{\mathrm{inj}}=100$ per cell), we find:
-(1) adding \texttt{AstroCLIP}'s DESI-spectrum cross-attention head to the identical \texttt{AstroDINO} ViT-L/12 backbone collapses off-center ($34\,\mathrm{px}$, $\mathrm{SNR}=250$) AUROC from $0.848$ $[0.794, 0.898]$ to $0.528$ $[0.464, 0.594]$ on impossible colors and from $0.674$ to $0.518$ on monochromatic flashes;
-(2) moving injections onto the central galaxy ($0\,\mathrm{px}$) degrades non-contrastive models (\texttt{AstroDINO} paired shift $\Delta z$ shrinks $12.8\times$), yet flips \texttt{AstroCLIP} from dead last off-center ($0.515$--$0.533$) to \textbf{\#1 overall on-galaxy} ($0.571$--$0.652$, $\Delta z$ increases $11.9\times$--$13.7\times$, \texttt{null\_star}$=0.502$), causally proving \emph{Central-Fiber Attention Tunnel Vision};
+We introduce a controlled pixel-level synthetic injection-recovery benchmark operating strictly in linear sky-subtracted flux units (DECaLS nanomaggies \cite{dey2019decals}) on real multi-band ($g, r, z$) cutouts from the DESI Legacy Imaging Survey \cite{parker2024astroclip}. We inject sub-pixel oversampled 2D Moffat-PSF sources \cite{moffat1969} with empirical per-cutout sky noise and DECam coadd Poisson shot noise across a null-injection control (\texttt{null\_star}) and three orthogonal technosignature classes---monochromatic single-band flashes (\texttt{monochromatic\_r\_flash}), non-thermal impossible broadband colors (\texttt{impossible\_color\_gz}), and off-center geometric patterns (\texttt{offcenter\_geometric\_triad})---swept from $\mathrm{SNR}=15$ to $250$. Across a five-rung specialization ladder from generalist DINOv2 \cite{oquab2024dinov2} to AstroDINO, AstroCLIP, AION-1 Base, and Zoobot ($N_{\mathrm{ref}}=1{,}500$, $N_{\mathrm{bg}}=500$, $N_{\mathrm{inj}}=100$ per cell), we find:
+(1) adding AstroCLIP's DESI-spectrum cross-attention head to the identical AstroDINO ViT-L/12 backbone collapses off-center ($34\,\mathrm{px}$, $\mathrm{SNR}=250$) AUROC from $0.848$ $[0.794, 0.898]$ to $0.528$ $[0.464, 0.594]$ on impossible colors and from $0.674$ to $0.518$ on monochromatic flashes;
+(2) moving injections onto the central galaxy ($0\,\mathrm{px}$) degrades non-contrastive models (AstroDINO paired shift $\Delta z$ shrinks $12.8\times$), yet flips AstroCLIP from dead last off-center ($0.515$--$0.533$) to first overall on-galaxy ($0.571$--$0.652$, $\Delta z$ increases $11.9\times$--$13.7\times$, \texttt{null\_star}$=0.502$), causally proving Central-Fiber Attention Tunnel Vision;
 (3) global pooling renders all five models nearly blind at $\mathrm{SNR} \le 40$ ($\mathrm{AUROC} = 0.49$--$0.57$) and yields only $1\%$--$13\%$ $\mathrm{TPR@5\%FPR}$ on monochromatic flashes at $\mathrm{SNR}=250$; and
-(4) replacing global pooling with \texttt{PatchCore}-style max-patch cosine $k$-NN over \texttt{AstroDINO}'s $12\times 12$ spatial tokens rockets \texttt{monochromatic\_r\_flash} to \textbf{$0.864$ AUROC} ($47\%$ $\mathrm{TPR@5\%FPR}$, $79\%$ localization within $16\,\mathrm{px}$) at $\mathrm{SNR}=40$ and \textbf{$0.983$--$0.996$ AUROC} ($97\%$--$99\%$ $\mathrm{TPR@5\%FPR}$ and localization) at $\mathrm{SNR}=100$--$250$, while holding \texttt{null\_star} $\mathrm{TPR@5\%FPR}$ flat at $6\%$--$7\%$.
+(4) replacing global pooling with PatchCore-style \cite{roth2022patchcore} max-patch cosine $k$-NN \cite{sun2022knn} over AstroDINO's $12\times 12$ spatial tokens raises \texttt{monochromatic\_r\_flash} to $0.864$ AUROC ($47\%$ $\mathrm{TPR@5\%FPR}$, $79\%$ localization within $16\,\mathrm{px}$) at $\mathrm{SNR}=40$ and $0.983$--$0.996$ AUROC ($97\%$--$99\%$ $\mathrm{TPR@5\%FPR}$ and localization) at $\mathrm{SNR}=100$--$250$, while holding \texttt{null\_star} $\mathrm{TPR@5\%FPR}$ flat at $6\%$--$7\%$.
 \end{abstract}
 
 \section{Introduction}
-Petabyte-scale wide-field optical surveys such as the Vera C.\ Rubin Observatory's LSST, Euclid, and the DESI Legacy Imaging Surveys (DECaLS) demand automated unsupervised anomaly detection for serendipitous discovery and optical SETI \cite{lochner2021astronomaly,lanusse2024astroclip}. Recent benchmarks comparing astronomy foundation models (\textbf{AstroDINO}, \textbf{AstroCLIP}, \textbf{AION-1}, \textbf{Zoobot}) against generalist vision transformers (\textbf{DINOv2} \cite{oquab2024dinov2}) on unlabeled survey data observe that multimodal astronomy models suppress artifact-heavy image tails while elevating natural astrophysical rarities (gravitational lenses, mergers, AGNs).
+Wide-field optical surveys such as the Vera C.\ Rubin Observatory's LSST \cite{ivezic2019lsst}, the DESI Legacy Imaging Surveys \cite{dey2019decals}, and DESI \cite{desi2024edr} produce billions of multi-band sky cutouts, requiring automated unsupervised anomaly detection for serendipitous discovery and optical SETI \cite{wright2018haystack,sheikh2020nine,lochner2021astronomaly,oryan2025hubble,gomez2025anomalymatch}. Optical technosignature programs target narrowband lasers \cite{tellis2017laser}, vanishing sources \cite{villarroel2020vasco}, infrared-excess Dyson spheres \cite{suazo2024hephaistos}, anomalous interstellar objects \cite{davenport2025iso}, and planetary surface artifacts \cite{lesnikowski2020lunar}. While earlier pipelines relied on morphological features, autoencoders, or real/bogus filters \cite{duev2019braai,ma2023nature}, survey astronomy increasingly adopts pretrained foundation models including AstroDINO and AstroCLIP \cite{parker2024astroclip}, AstroPT \cite{smith2024astropt}, AION-1 \cite{parker2025aion}, and Zoobot \cite{walmsley2022zoobot}.
 
-Evaluating anomaly detectors exclusively on unlabeled real tails, however, cannot measure recall or quantify what detectors miss. Whereas radio SETI relies on synthetic injection toolkits like \texttt{setigen} \cite{brzycki2022setigen}, 2D optical imaging lacks a standardized pixel-level technosignature injection benchmark. We build such a benchmark on real linear-flux DECaLS cutouts to answer whether astronomy foundation-model invariances suppress optical technosignatures---and how architectural choices and spatial pooling govern sensitivity.
+Comparative evaluations on unlabeled Euclid and DESI data report that multimodal astronomy models suppress artifact-heavy image tails seen in generalist DINOv2 \cite{oquab2024dinov2} while elevating natural rarities such as lenses and AGNs \cite{ronceray2026euclid}. Evaluating solely on unlabeled tails, however, cannot measure recall or quantify what detectors miss. Unlike radio SETI, which uses injection toolkits such as \texttt{setigen} \cite{brzycki2022setigen}, 2D optical imaging lacks a standardized pixel-level technosignature injection benchmark. Moreover, contrastive and supervised objectives are known to induce shortcut invariances \cite{geirhos2020shortcut}. We construct a controlled linear-flux benchmark on DECaLS cutouts to measure whether astronomy foundation-model invariances suppress optical technosignatures and how spatial pooling governs sensitivity.
 
-\section{Benchmark Design \& Injection Physics}
-\paragraph{Dataset and Leakage-Free Split.}
-We use $N=2{,}000$ real three-band ($g, r, z$) cutouts ($152\times 152\times 3$, $0.262\,\mathrm{arcsec/px}$) from \texttt{EiffL/AstroCLIP}. Pixel percentiles ($p_1=-0.0200$, $p_{50}=0.0010$, $p_{99}=0.1652$) confirm linear sky-subtracted nanomaggie flux units. We reserve $N_{\mathrm{ref}}=1{,}500$ unmodified cutouts strictly for fitting outlier scorers, $N_{\mathrm{bg}}=500$ held-out real cutouts (containing natural mergers and authentic single-band artifacts) as clean background, and $N_{\mathrm{inj}}=100$ held-out cutouts per $(\mathrm{class}, \mathrm{SNR})$ cell for paired synthetic injections.
+\section{Benchmark Design \& Injection Methodology}
+\noindent\emph{Dataset and Leakage-Free Split.}
+We use $N=2{,}000$ real three-band ($g, r, z$) cutouts ($152\times 152\times 3$, $0.262\,\mathrm{arcsec/px}$) from \texttt{EiffL/AstroCLIP} \cite{dey2019decals,desi2024edr,parker2024astroclip}. Pixel percentiles ($p_1=-0.0200$, $p_{50}=0.0010$, $p_{99}=0.1652$) confirm linear sky-subtracted nanomaggie flux units. We reserve $N_{\mathrm{ref}}=1{,}500$ unmodified cutouts strictly for fitting outlier scorers, $N_{\mathrm{bg}}=500$ held-out real cutouts (containing natural mergers and authentic single-band artifacts) as clean background, and $N_{\mathrm{inj}}=100$ held-out cutouts per $(\mathrm{class}, \mathrm{SNR})$ cell for paired synthetic injections.
 
-\paragraph{Empirical Calibration and Linear-Flux Moffat Injection.}
-Per-cutout sky noise $\sigma_{i,b}$ is measured robustly via border MAD (median $\sigma_g=0.00188$, $\sigma_r=0.00375$, $\sigma_z=0.01096$). From 500 isolated outer compact sources we measure empirical flux ratios $(g/r, 1, z/r)$ and median FWHM $(6.38, 5.41, 4.22)\,\mathrm{px}$ (tightened to unresolved point-source seeing $(4.4, 4.1, 3.9)\,\mathrm{px}$ in our offset ablation). Synthetic sources are rendered in linear flux before any arcsinh stretch using $3\times 3$ sub-pixel oversampled 2D Moffat PSFs ($\beta=3.0$) scaled to exact matched-filter SNR:
+\medskip\noindent\emph{Empirical Calibration and Linear-Flux Moffat Injection.}
+Per-cutout sky noise $\sigma_{i,b}$ is measured via border MAD (median $\sigma_g=0.00188$, $\sigma_r=0.00375$, $\sigma_z=0.01096$). From 500 isolated outer compact sources we measure empirical flux ratios $(g/r, 1, z/r)$ and median FWHM $(6.38, 5.41, 4.22)\,\mathrm{px}$ (tightened to unresolved point-source seeing $(4.4, 4.1, 3.9)\,\mathrm{px}$ in our offset ablation \cite{dey2019decals}). Synthetic sources are rendered in linear flux before any Lupton arcsinh stretch \cite{lupton2004rgb} using $3\times 3$ sub-pixel oversampled 2D Moffat PSFs \cite{moffat1969} ($\beta=3.0$) scaled to exact matched-filter SNR:
 \begin{equation}
 F_b = \mathrm{SNR} \cdot \frac{\sigma_{i,b}}{\sqrt{\sum_{y,x} P_b(y,x)^2}},
 \end{equation}
 with DECam coadd Poisson shot noise ($g_{\mathrm{eff}} = 600\,e^-/\mathrm{nanomaggie}$).
 
-\paragraph{Taxonomy and Null Control.}
+\medskip\noindent\emph{Taxonomy and Null Control.}
 We sweep $\mathrm{SNR} \in \{15, 40, 100, 250\}$ at off-center radius $r=34\,\mathrm{px}$ across four classes (Figure~\ref{fig:snr}):
-(1) \texttt{null\_star} (control drawn from the real stellar locus to guard against synthetic-pixel shortcut learning);
-(2) \texttt{monochromatic\_r\_flash} ($r$-band-only PSF source mimicking a narrowband laser beacon);
+(1) \texttt{null\_star} (control drawn from the empirical stellar locus to prevent shortcut learning \cite{geirhos2020shortcut});
+(2) \texttt{monochromatic\_r\_flash} ($r$-band-only PSF source mimicking a narrowband laser beacon \cite{tellis2017laser});
 (3) \texttt{impossible\_color\_gz} (equal-SNR $g$ and $z$ PSF source with strictly zero $r$-band flux, non-thermal yet coherent across two bands); and
 (4) \texttt{offcenter\_geometric\_triad} (equilateral triangle of three identical normal-colored stars isolating spatial geometry).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig0_snr_sweep_cutouts.png}
-\caption{Linear-flux DECaLS synthetic injection SNR sweep ($15, 40, 100, 250$) across the null control and three orthogonal technosignature classes (Lupton arcsinh RGB visualization).}
+\caption{Linear-flux DECaLS synthetic injection SNR sweep ($15, 40, 100, 250$) across the null control and three orthogonal technosignature classes (Lupton arcsinh RGB visualization \cite{lupton2004rgb}).}
 \label{fig:snr}
 \end{figure}
 
 \section{Models and Evaluation Protocol}
-We evaluate five frozen models with their exact official preprocessing: (1) \textbf{DINOv2} (\texttt{vitb14}, 768-d), (2) \textbf{AstroDINO} (ViT-L/12, 1024-d, official \texttt{ToRGB}), (3) \textbf{AstroCLIP} (identical ViT-L/12 + DESI-aligned cross-attention head, 1024-d), (4) \textbf{AION-1 Base} (raw linear nanomaggies via \texttt{ImageCodec}, 768-d mean encoder token), and (5) \textbf{Zoobot} (\texttt{convnext\_nano}, 640-d \cite{walmsley2022zoobot}).
-We measure: (i) \textbf{paired embedding shift} $\Delta z = 1 - \cos(z(x), z(x^{\mathrm{inj}}))$ normalized by \texttt{null\_star} shift and median dataset cosine distance; (ii) \textbf{global retrieval} via cosine $k$-NN ($k=10$) and Isolation Forest (AUROC with 1,000-resample 95\% bootstrap CIs, $\mathrm{TPR@5\%FPR}$); and (iii) \textbf{spatial patch-token scoring} (\texttt{PatchCore} \cite{roth2022patchcore} max-patch cosine $k$-NN, $k=5$, over a 24,000-patch reference bank) plus spatial localization accuracy within $16\,\mathrm{px}$.
+We evaluate five frozen models with their official preprocessing: (1) DINOv2 (\texttt{vitb14}, 768-d \cite{oquab2024dinov2}), (2) AstroDINO (ViT-L/12, 1024-d, official \texttt{ToRGB} \cite{parker2024astroclip}), (3) AstroCLIP (identical ViT-L/12 + DESI-aligned cross-attention head, 1024-d \cite{parker2024astroclip}), (4) AION-1 Base (raw linear nanomaggies via \texttt{ImageCodec}, 768-d mean encoder token \cite{parker2025aion}), and (5) Zoobot (\texttt{convnext\_nano}, 640-d \cite{walmsley2022zoobot}).
+We measure: (i) paired embedding shift $\Delta z = 1 - \cos(z(x), z(x^{\mathrm{inj}}))$ normalized by \texttt{null\_star} shift and median dataset cosine distance; (ii) global retrieval via cosine $k$-NN ($k=10$ \cite{sun2022knn}) and Isolation Forest \cite{liu2008iforest} (AUROC with 1,000-resample 95\% bootstrap CIs, $\mathrm{TPR@5\%FPR}$); and (iii) spatial patch-token scoring (PatchCore \cite{roth2022patchcore} max-patch cosine $k$-NN, $k=5$, over a 24,000-patch reference bank) plus spatial localization accuracy within $16\,\mathrm{px}$.
 
 \section{Results}
 
 \subsection{Global Specialization Ladder vs.\ Spatial Patch Tokens}
-Figure~\ref{fig:auroc} and Table~\ref{tab:global} summarize global retrieval across all five rungs at $\mathrm{SNR}=250$. Adding \texttt{AstroCLIP}'s contrastive spectrum head to \texttt{AstroDINO}'s identical ViT-L/12 backbone collapses \texttt{impossible\_color\_gz} AUROC from $0.848$ to $0.528$ ($\Delta z$ vs.\ \texttt{null\_star} drops from $12.03\times$ to $0.79\times$) and \texttt{monochromatic\_r\_flash} from $0.674$ to $0.518$. Among global embeddings, generalist \texttt{DINOv2} ranks \#1 on monochromatic flashes ($0.685$), \texttt{AstroDINO} dominates impossible colors ($0.848$), and \texttt{AION-1} leads on geometric triads ($0.660$, $3.60\times$ $\Delta z$). Isolation Forest consistently underperforms cosine $k$-NN (e.g., \texttt{AstroDINO} \texttt{impossible\_color\_gz}: $0.602$ vs.\ $0.848$). Crucially, every global model sits near chance ($0.49$--$0.57$) for $\mathrm{SNR} \le 40$, and even at $\mathrm{SNR}=250$ achieves only $1\%$--$13\%$ $\mathrm{TPR@5\%FPR}$ on monochromatic flashes (Figure~\ref{fig:deltaz}).
+Figure~\ref{fig:auroc} and Table~\ref{tab:global} summarize global retrieval across all five rungs at $\mathrm{SNR}=250$. Adding AstroCLIP's contrastive spectrum head to AstroDINO's identical ViT-L/12 backbone collapses \texttt{impossible\_color\_gz} AUROC from $0.848$ to $0.528$ ($\Delta z$ vs.\ \texttt{null\_star} drops from $12.03\times$ to $0.79\times$) and \texttt{monochromatic\_r\_flash} from $0.674$ to $0.518$. Among global embeddings, generalist DINOv2 ranks highest on monochromatic flashes ($0.685$), AstroDINO leads on impossible colors ($0.848$), and AION-1 Base leads on geometric triads ($0.660$, $3.60\times$ $\Delta z$). Isolation Forest \cite{liu2008iforest} consistently underperforms cosine $k$-NN \cite{sun2022knn} (e.g., AstroDINO \texttt{impossible\_color\_gz}: $0.602$ vs.\ $0.848$). Crucially, every global model sits near chance ($0.49$--$0.57$) for $\mathrm{SNR} \le 40$, and even at $\mathrm{SNR}=250$ achieves only $1\%$--$13\%$ $\mathrm{TPR@5\%FPR}$ on monochromatic flashes (Figure~\ref{fig:deltaz}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_specialization_ladder_auroc.png}
-\caption{Anomaly detection AUROC vs.\ SNR across the 5-rung global specialization ladder (solid) and spatial patch-token \texttt{PatchCore} scoring (dashed).}
+\caption{Anomaly detection AUROC vs.\ SNR across the five-rung global specialization ladder (solid circles) and spatial patch-token PatchCore scoring (dashed triangles).}
 \label{fig:auroc}
 \end{figure}
 
 \begin{table}[t]
 \centering
 \small
-\caption{Global embedding $k$-NN cosine AUROC [95\% bootstrap CI], paired $\Delta z$ ratio vs.\ \texttt{null\_star}, and $\mathrm{TPR@5\%FPR}$ at $\mathrm{SNR}=250$ ($r=34\,\mathrm{px}$).}
+\caption{Global embedding $k$-NN cosine AUROC [95\% bootstrap CI] and $\mathrm{TPR@5\%FPR}$ at $\mathrm{SNR}=250$ ($r=34\,\mathrm{px}$).}
 \label{tab:global}
 \begin{tabular}{lccccc}
 \toprule
 Model & \texttt{null\_star} & \texttt{r\_flash} [95\% CI] & \texttt{impossible\_gz} [95\% CI] & \texttt{triad} [95\% CI] & $\mathrm{TPR@5\%}$ (\texttt{null}/\texttt{r}/\texttt{gz}) \\
 \midrule
-1. DINOv2 & 0.473 & \textbf{0.685} [.637, .733] & 0.580 [.525, .638] & 0.648 [.598, .703] & 6\% / 7\% / 5\% \\
-2. AstroDINO & 0.625 & 0.674 [.619, .729] & \textbf{0.848} [.794, .898] & 0.654 [.596, .707] & 14\% / 13\% / \textbf{63\%} \\
+1. DINOv2 & 0.473 & 0.685 [.637, .733] & 0.580 [.525, .638] & 0.648 [.598, .703] & 6\% / 7\% / 5\% \\
+2. AstroDINO & 0.625 & 0.674 [.619, .729] & 0.848 [.794, .898] & 0.654 [.596, .707] & 14\% / 13\% / 63\% \\
 3. AstroCLIP & 0.531 & 0.518 [.456, .585] & 0.528 [.464, .594] & 0.537 [.473, .600] & 5\% / 1\% / 3\% \\
-4. AION-1 Base & 0.557 & 0.575 [.517, .636] & 0.549 [.493, .610] & \textbf{0.660} [.610, .709] & 6\% / 6\% / 4\% \\
+4. AION-1 Base & 0.557 & 0.575 [.517, .636] & 0.549 [.493, .610] & 0.660 [.610, .709] & 6\% / 6\% / 4\% \\
 5. Zoobot & 0.536 & 0.584 [.529, .640] & 0.533 [.474, .596] & 0.571 [.517, .630] & 4\% / 4\% / 4\% \\
 \bottomrule
 \end{tabular}
@@ -92,33 +92,33 @@ Model & \texttt{null\_star} & \texttt{r\_flash} [95\% CI] & \texttt{impossible\_
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_signal_survival_delta_z.png}
-\caption{Normalized paired embedding shift $\Delta z$ relative to median reference cosine distance. Supervised \texttt{Zoobot} suppresses off-center perturbations by 2--3 orders of magnitude at $\mathrm{SNR}=15$--$40$.}
+\caption{Normalized paired embedding shift $\Delta z$ relative to median reference cosine distance. Supervised Zoobot suppresses off-center perturbations by 2--3 orders of magnitude at $\mathrm{SNR}=15$--$40$.}
 \label{fig:deltaz}
 \end{figure}
 
 \subsection{Spatial Patch-Token Scoring Rescues Low-SNR Detection}
-Table~\ref{tab:patch} and Figure~\ref{fig:heatmaps} demonstrate that unpooled spatial tokens break the $\mathrm{SNR} \le 40$ barrier. On \texttt{AstroDINO}'s $12\times 12$ tokens, \texttt{monochromatic\_r\_flash} jumps from $0.542$ to \textbf{$0.864$ AUROC} ($47\%$ $\mathrm{TPR@5\%FPR}$, $79\%$ localization) at $\mathrm{SNR}=40$ while \texttt{null\_star} remains at $0.509$ ($6\%$ $\mathrm{TPR@5\%FPR}$). At $\mathrm{SNR}=100$--$250$, \texttt{AstroDINO-Patch} attains $0.983$--$0.996$ AUROC ($97\%$--$99\%$ $\mathrm{TPR@5\%FPR}$ and localization) on flashes and $0.942$--$0.984$ AUROC on impossible colors while holding \texttt{null\_star} $\mathrm{TPR@5\%FPR}$ flat at $6\%$--$7\%$. Bypassing global average pooling on \texttt{Zoobot} ($7\times 7$) similarly lifts $\mathrm{SNR}=250$ flash detection from $0.584$ to $0.822$ ($84\%$ localization).
+Table~\ref{tab:patch} and Figure~\ref{fig:heatmaps} demonstrate that unpooled spatial tokens break the $\mathrm{SNR} \le 40$ barrier. On AstroDINO's $12\times 12$ tokens, \texttt{monochromatic\_r\_flash} jumps from $0.542$ to $0.864$ AUROC ($47\%$ $\mathrm{TPR@5\%FPR}$, $79\%$ localization) at $\mathrm{SNR}=40$ while \texttt{null\_star} remains at $0.509$ ($6\%$ $\mathrm{TPR@5\%FPR}$). At $\mathrm{SNR}=100$--$250$, AstroDINO (Patch) attains $0.983$--$0.996$ AUROC ($97\%$--$99\%$ $\mathrm{TPR@5\%FPR}$ and localization) on flashes and $0.942$--$0.984$ AUROC on impossible colors while holding \texttt{null\_star} $\mathrm{TPR@5\%FPR}$ flat at $6\%$--$7\%$. Bypassing global average pooling on Zoobot ($7\times 7$) similarly lifts $\mathrm{SNR}=250$ flash detection from $0.584$ to $0.822$ ($84\%$ localization).
 
 \begin{table}[t]
 \centering
 \small
-\caption{Spatial patch-token (\texttt{PatchCore} max-patch) AUROC, $\mathrm{TPR@5\%FPR}$, and localization accuracy ($\le 16\,\mathrm{px}$).}
+\caption{Spatial patch-token (PatchCore max-patch) AUROC, $\mathrm{TPR@5\%FPR}$, and localization accuracy ($\le 16\,\mathrm{px}$).}
 \label{tab:patch}
 \begin{tabular}{lccccc}
 \toprule
 Model (Grid) & SNR & \texttt{null\_star} (\texttt{TPR@5\%}) & \texttt{r\_flash} (\texttt{TPR@5\%} / Loc) & \texttt{impossible\_gz} (\texttt{TPR@5\%} / Loc) & \texttt{triad} (Loc) \\
 \midrule
-DINOv2-Patch ($16{\times}16$) & 40 & 0.519 (6\%) & 0.606 (12\% / 38\%) & 0.495 (7\% / 9\%) & 0.542 (16\%) \\
+DINOv2 ($16{\times}16$) & 40 & 0.519 (6\%) & 0.606 (12\% / 38\%) & 0.495 (7\% / 9\%) & 0.542 (16\%) \\
  & 100 & 0.504 (7\%) & 0.590 (9\% / 31\%) & 0.505 (8\% / 9\%) & 0.658 (31\%) \\
  & 250 & 0.504 (8\%) & 0.575 (10\% / 20\%) & 0.499 (7\% / 2\%) & 0.673 (41\%) \\
 \midrule
-Zoobot-Patch ($7{\times}7$) & 40 & 0.494 (5\%) & 0.495 (5\% / 2\%) & 0.495 (5\% / 9\%) & 0.495 (5\%) \\
+Zoobot ($7{\times}7$) & 40 & 0.494 (5\%) & 0.495 (5\% / 2\%) & 0.495 (5\% / 9\%) & 0.495 (5\%) \\
  & 100 & 0.525 (5\%) & 0.607 (5\% / 50\%) & 0.515 (5\% / 18\%) & 0.500 (9\%) \\
  & 250 & 0.667 (5\%) & 0.822 (6\% / 84\%) & 0.791 (6\% / 79\%) & 0.664 (63\%) \\
 \midrule
-AstroDINO-Patch ($12{\times}12$) & 40 & 0.509 (6\%) & \textbf{0.864} (\textbf{47\%} / \textbf{79\%}) & \textbf{0.589} (6\% / 49\%) & 0.511 (14\%) \\
- & 100 & 0.580 (6\%) & \textbf{0.983} (\textbf{97\%} / \textbf{97\%}) & \textbf{0.942} (\textbf{61\%} / \textbf{91\%}) & 0.619 (42\%) \\
- & 250 & 0.658 (7\%) & \textbf{0.996} (\textbf{99\%} / \textbf{99\%}) & \textbf{0.984} (\textbf{98\%} / \textbf{97\%}) & \textbf{0.832} (\textbf{80\%}) \\
+AstroDINO ($12{\times}12$) & 40 & 0.509 (6\%) & 0.864 (47\% / 79\%) & 0.589 (6\% / 49\%) & 0.511 (14\%) \\
+ & 100 & 0.580 (6\%) & 0.983 (97\% / 97\%) & 0.942 (61\% / 91\%) & 0.619 (42\%) \\
+ & 250 & 0.658 (7\%) & 0.996 (99\% / 99\%) & 0.984 (98\% / 97\%) & 0.832 (80\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -126,17 +126,17 @@ AstroDINO-Patch ($12{\times}12$) & 40 & 0.509 (6\%) & \textbf{0.864} (\textbf{47
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.62\textwidth]{figures/fig4_patch_heatmaps_astrodino.png}
-\caption{Qualitative \texttt{AstroDINO-Patch} anomaly heatmaps showing exact localization (cyan crosshairs) on SNR $=40$ and $100$ injections while suppressing the central galaxy.}
+\caption{Qualitative AstroDINO (Patch) anomaly heatmaps showing exact localization (cyan crosshairs) on SNR $=40$ and $100$ injections while suppressing the central galaxy.}
 \label{fig:heatmaps}
 \end{figure}
 
 \subsection{Mechanism Proof: On-Galaxy ($0\,\mathrm{px}$) vs.\ Off-Center ($34\,\mathrm{px}$)}
-Figure~\ref{fig:offset} and Table~\ref{tab:offset} present the causal ablation using the tightened point-source PSF. While \texttt{DINOv2}, \texttt{AstroDINO}, and \texttt{AION-1} degrade when an injection is moved onto the bright central galaxy ($0\,\mathrm{px}$), \texttt{AstroCLIP} flips from dead last off-center ($0.515$ / $0.533$) to \textbf{\#1 overall on-galaxy} ($0.571$ / $0.652$, \texttt{null\_star}$=0.502$), with paired $\Delta z$ jumping $13.7\times$ and $11.9\times$ in the exact opposite direction of \texttt{AstroDINO} ($12.8\times$ smaller at $0\,\mathrm{px}$). This causally confirms \emph{Central-Fiber Attention Tunnel Vision} induced by DESI spectral alignment.
+Figure~\ref{fig:offset} and Table~\ref{tab:offset} present the causal ablation using the tightened point-source PSF. While DINOv2, AstroDINO, and AION-1 Base degrade when an injection is moved onto the bright central galaxy ($0\,\mathrm{px}$), AstroCLIP flips from dead last off-center ($0.515$ / $0.533$) to first overall on-galaxy ($0.571$ / $0.652$, \texttt{null\_star}$=0.502$), with paired $\Delta z$ jumping $13.7\times$ and $11.9\times$ in the opposite direction of AstroDINO ($12.8\times$ smaller at $0\,\mathrm{px}$). This causally confirms Central-Fiber Attention Tunnel Vision induced by DESI spectral alignment \cite{desi2024edr,parker2024astroclip}.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_offset_mechanism_ablation.png}
-\caption{On-galaxy ($0\,\mathrm{px}$) vs.\ off-center ($34\,\mathrm{px}$) AUROC at $\mathrm{SNR}=250$ with tightened point-source PSF. Only \texttt{AstroCLIP} (and \texttt{Zoobot} on impossible colors) flips to higher sensitivity at $0\,\mathrm{px}$.}
+\caption{On-galaxy ($0\,\mathrm{px}$) vs.\ off-center ($34\,\mathrm{px}$) AUROC at $\mathrm{SNR}=250$ with tightened point-source PSF. Only AstroCLIP (and Zoobot on impossible colors) flips to higher sensitivity at $0\,\mathrm{px}$.}
 \label{fig:offset}
 \end{figure}
 
@@ -149,9 +149,9 @@ Figure~\ref{fig:offset} and Table~\ref{tab:offset} present the causal ablation u
 \toprule
 Model & \texttt{null} ($0$/$34$) & \texttt{r\_flash} ($0$/$34$) & \texttt{gz} ($0$/$34$) & \texttt{r\_flash} $\Delta z$ ($0$/$34$) & \texttt{gz} $\Delta z$ ($0$/$34$) \\
 \midrule
-1. DINOv2 & 0.480 / 0.489 & 0.472 / \textbf{0.669} & 0.474 / 0.588 & 0.0037 / 0.0294 & 0.0031 / 0.0252 \\
-2. AstroDINO & 0.516 / 0.605 & 0.538 / 0.642 & 0.551 / \textbf{0.807} & 0.0175 / 0.0543 & 0.0339 / 0.4345 \\
-3. AstroCLIP & 0.502 / 0.535 & \textbf{0.571} / 0.515 & \textbf{0.652} / 0.533 & \textbf{0.1112} / 0.0081 & \textbf{0.1559} / 0.0131 \\
+1. DINOv2 & 0.480 / 0.489 & 0.472 / 0.669 & 0.474 / 0.588 & 0.0037 / 0.0294 & 0.0031 / 0.0252 \\
+2. AstroDINO & 0.516 / 0.605 & 0.538 / 0.642 & 0.551 / 0.807 & 0.0175 / 0.0543 & 0.0339 / 0.4345 \\
+3. AstroCLIP & 0.502 / 0.535 & 0.571 / 0.515 & 0.652 / 0.533 & 0.1112 / 0.0081 & 0.1559 / 0.0131 \\
 4. AION-1 Base & 0.504 / 0.555 & 0.515 / 0.569 & 0.506 / 0.542 & 0.00035 / 0.00044 & 0.00050 / 0.00036 \\
 5. Zoobot & 0.531 / 0.529 & 0.542 / 0.561 & 0.578 / 0.521 & 0.0061 / 0.0018 & 0.0038 / 0.0008 \\
 \bottomrule
@@ -159,15 +159,37 @@ Model & \texttt{null} ($0$/$34$) & \texttt{r\_flash} ($0$/$34$) & \texttt{gz} ($
 \end{table}
 
 \section{Conclusion}
-Domain-specific astronomy pretraining does not monotonically improve optical technosignature discovery: \emph{how} a foundation model is specialized and pooled is decisive. Contrastive alignment to central-fiber spectra (\texttt{AstroCLIP}) induces severe off-center blindness, and global pooling across any backbone dilutes localized anomalies below $\mathrm{SNR}=40$. Conversely, combining \textbf{image-only astronomy self-supervision (\texttt{AstroDINO})} with \textbf{spatial patch-token scoring (\texttt{PatchCore})} achieves near-perfect detection ($0.983$--$0.996$ AUROC, $97\%$--$99\%$ localization) and strong sensitivity down to $\mathrm{SNR}=40$ while keeping normal-star false alarms flat at the $5\%$--$7\%$ operating floor. Scaling this open benchmark to $N \ge 20{,}000$ cutouts and extending it to multi-epoch Rubin/LSST difference imaging and upstream Real/Bogus filters are immediate next steps.
+Domain-specific astronomy pretraining does not monotonically improve optical technosignature discovery: \emph{how} a foundation model is specialized and pooled is decisive. Contrastive alignment to central-fiber spectra (AstroCLIP) induces severe off-center blindness, and global pooling across any backbone dilutes localized anomalies below $\mathrm{SNR}=40$. Conversely, combining image-only astronomy self-supervision (AstroDINO) with spatial patch-token scoring (PatchCore) achieves near-perfect detection ($0.983$--$0.996$ AUROC, $97\%$--$99\%$ localization) and strong sensitivity down to $\mathrm{SNR}=40$ while keeping normal-star false alarms flat at the $5\%$--$7\%$ operating floor. Scaling this open benchmark to $N \ge 20{,}000$ cutouts and extending it to multi-epoch Rubin/LSST difference imaging \cite{ivezic2019lsst,davenport2025iso} and upstream real/bogus filters \cite{duev2019braai} are immediate next steps.
 
-\begin{thebibliography}{9}
-\bibitem{brzycki2022setigen} Brzycki, B., et al.\ (2022). Setigen: Simulating radio technosignatures for SETI. \emph{AJ}, 163, 222.
-\bibitem{lanusse2024astroclip} Lanusse, F., Parker, L., Golkar, S., et al.\ (2024). AstroCLIP: A cross-modal foundation model for galaxies. \emph{MNRAS} / Polymathic AI.
+\begin{thebibliography}{99}
+\bibitem{brzycki2022setigen} Brzycki, B., Siemion, A.\ P.\ V., de Pater, I., et al.\ (2022). Setigen: Simulating radio technosignatures for the Search for Extraterrestrial Intelligence. \emph{AJ}, 163(5), 222.
+\bibitem{davenport2025iso} Davenport, J.\ R.\ A., et al.\ (2025). Technosignature searches of interstellar objects. arXiv:2508.16825.
+\bibitem{desi2024edr} DESI Collaboration, Adame, A.\ G., Aguilar, J., et al.\ (2024). The Early Data Release of the Dark Energy Spectroscopic Instrument. \emph{AJ}, 168(2), 58.
+\bibitem{dey2019decals} Dey, A., Schlegel, D.\ J., Lang, D., et al.\ (2019). Overview of the DESI Legacy Imaging Surveys. \emph{AJ}, 157(5), 168.
+\bibitem{duev2019braai} Duev, D.\ A., Mahabal, A., Masci, F.\ J., et al.\ (2019). Real-bogus classification for the Zwicky Transient Facility using deep learning. \emph{MNRAS}, 489(3), 3582--3590.
+\bibitem{geirhos2020shortcut} Geirhos, R., Jacobsen, J.-H., Michaelis, C., et al.\ (2020). Shortcut learning in deep neural networks. \emph{Nature Machine Intelligence}, 2, 665--673.
+\bibitem{gomez2025anomalymatch} G\'omez, P., Ruhberg, L.\ E., Nardone, M.\ T., \& O'Ryan, D.\ (2025). AnomalyMatch: Discovering rare objects of interest with semi-supervised and active learning. arXiv:2505.03509.
+\bibitem{ivezic2019lsst} Ivezi\'c, \v{Z}., Kahn, S.\ M., Tyson, J.\ A., et al.\ (2019). LSST: From science drivers to reference design and anticipated data products. \emph{ApJ}, 873(2), 111.
+\bibitem{lesnikowski2020lunar} Lesnikowski, A., Bickel, V.\ T., \& Angerhausen, D.\ (2020). Unsupervised distribution learning for lunar surface anomaly detection. arXiv:2001.04634.
+\bibitem{liu2008iforest} Liu, F.\ T., Ting, K.\ M., \& Zhou, Z.-H.\ (2008). Isolation forest. \emph{IEEE ICDM}, 413--422.
 \bibitem{lochner2021astronomaly} Lochner, M., \& Bassett, B.\ A.\ (2021). Astronomaly: Personalised active anomaly detection in astronomical data. \emph{Astronomy and Computing}, 36, 100481.
-\bibitem{oquab2024dinov2} Oquab, M., et al.\ (2024). DINOv2: Learning robust visual features without supervision. \emph{TMLR}.
-\bibitem{roth2022patchcore} Roth, K., et al.\ (2022). Towards total recall in industrial anomaly detection (PatchCore). \emph{CVPR}.
-\bibitem{walmsley2022zoobot} Walmsley, M., et al.\ (2022). Galaxy Zoo DECaLS (Zoobot). \emph{MNRAS}, 509, 3966.
+\bibitem{lupton2004rgb} Lupton, R., Blanton, M.\ R., Fekete, G., et al.\ (2004). Preparing red-green-blue images from CCD data. \emph{PASP}, 116(816), 133--137.
+\bibitem{ma2023nature} Ma, P.\ X., Ng, C., Rizk, L., et al.\ (2023). A deep-learning search for technosignatures of 820 nearby stars. \emph{Nature Astronomy}, 7, 492--502.
+\bibitem{moffat1969} Moffat, A.\ F.\ J.\ (1969). A theoretical investigation of focal stellar images in the photographic emulsion and application to photographic photometry. \emph{A\&A}, 3, 455--461.
+\bibitem{oquab2024dinov2} Oquab, M., Darcet, T., Moutakanni, T., et al.\ (2024). DINOv2: Learning robust visual features without supervision. \emph{TMLR}.
+\bibitem{oryan2025hubble} O'Ryan, D., \& G\'omez, P.\ (2025). Identifying astrophysical anomalies in 99.6 million cutouts from the Hubble Legacy Archive using AnomalyMatch. arXiv:2505.03508.
+\bibitem{parker2024astroclip} Parker, L., Lanusse, F., Golkar, S., et al.\ (2024). AstroCLIP: A cross-modal foundation model for galaxies. \emph{MNRAS}, 531(4), 4990--5011.
+\bibitem{parker2025aion} Parker, L., Lanusse, F., Shen, J., et al.\ (2025). AION-1: Omnimodal foundation model for astronomical sciences. arXiv:2510.17960.
+\bibitem{ronceray2026euclid} Ronceray, M., Huertas-Company, M., Smith, M.\ J., et al.\ (2026). Comparative unsupervised anomaly discovery across astronomical foundation models on matched Euclid and DESI surveys.
+\bibitem{roth2022patchcore} Roth, K., Pemula, L., Zepeda, J., et al.\ (2022). Towards total recall in industrial anomaly detection. \emph{CVPR}, 14318--14328.
+\bibitem{sheikh2020nine} Sheikh, S.\ Z.\ (2020). Nine axes of merit for technosignature searches. \emph{International Journal of Astrobiology}, 19(3), 237--243.
+\bibitem{smith2024astropt} Smith, M.\ J., Roberts, R.\ J., Angeloudi, E., \& Huertas-Company, M.\ (2024). AstroPT: Scaling large observation models for astronomy. arXiv:2405.14930.
+\bibitem{suazo2024hephaistos} Suazo, M., Zackrisson, E., Mahto, P.\ K., et al.\ (2024). Project Hephaistos -- II. Dyson sphere candidates from Gaia DR3, 2MASS, and WISE. \emph{MNRAS}, 531(1), 695--707.
+\bibitem{sun2022knn} Sun, Y., Ming, Y., Zhu, X., \& Li, Y.\ (2022). Out-of-distribution detection with deep nearest neighbors. \emph{ICML}, PMLR 162, 20827--20840.
+\bibitem{tellis2017laser} Tellis, N.\ K., \& Marcy, G.\ W.\ (2017). A search for laser emission with megawatt thresholds from 5600 FGKM stars. \emph{AJ}, 153(6), 251.
+\bibitem{villarroel2020vasco} Villarroel, B., Soodla, J., Comer\'on, S., et al.\ (2020). The Vanishing \& Appearing Sources during a Century of Observations Project. I. \emph{AJ}, 159(1), 8.
+\bibitem{walmsley2022zoobot} Walmsley, M., Lintott, C., G\'eron, T., et al.\ (2022). Galaxy Zoo DECaLS: Detailed visual morphology measurements from volunteers and deep learning for 314,000 galaxies. \emph{MNRAS}, 509(3), 3966--3988.
+\bibitem{wright2018haystack} Wright, J.\ T., Kanodia, S., \& Lubar, E.\ G.\ (2018). How much SETI has been done? Finding needles in the $n$-dimensional cosmic haystack. \emph{AJ}, 156(6), 260.
 \end{thebibliography}
 
 \end{document}
