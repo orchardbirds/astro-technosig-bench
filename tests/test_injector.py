@@ -70,7 +70,15 @@ def test_impossible_color_gz_has_zero_r_band() -> None:
 
 @pytest.mark.parametrize(
     "cls",
-    ["null_star", "monochromatic_r_flash", "impossible_color_gz", "offcenter_geometric_triad"],
+    [
+        "null_star",
+        "monochromatic_r_flash",
+        "monochromatic_g_flash",
+        "monochromatic_z_flash",
+        "cosmic_ray_r_hit",
+        "impossible_color_gz",
+        "offcenter_geometric_triad",
+    ],
 )
 def test_all_injection_classes_preserve_shape_and_finite(cls: str) -> None:
     base = _blank_noisy_cutout(seed=3)
@@ -87,3 +95,20 @@ def test_all_injection_classes_preserve_shape_and_finite(cls: str) -> None:
     assert inj.dtype == np.float32
     assert np.all(np.isfinite(inj))
     assert meta.injection_class == cls
+
+
+def test_cosmic_ray_is_single_pixel_r_hit() -> None:
+    base = _blank_noisy_cutout(seed=4)
+    inj, meta = inject_anomaly(
+        base,
+        injection_class="cosmic_ray_r_hit",
+        target_snr=40.0,
+        radial_offset_px=30.0,
+        effective_gain=0.0,
+        rng=np.random.default_rng(11),
+    )
+    diff = inj - base
+    assert np.allclose(diff[:, :, 0], 0.0)
+    assert np.allclose(diff[:, :, 2], 0.0)
+    assert int(np.count_nonzero(np.abs(diff[:, :, 1]) > 1e-7)) == 1
+    assert meta.band_fluxes[1] > 0

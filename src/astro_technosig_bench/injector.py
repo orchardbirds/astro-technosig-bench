@@ -14,6 +14,9 @@ import numpy as np
 InjectionClass = Literal[
     "null_star",
     "monochromatic_r_flash",
+    "monochromatic_g_flash",
+    "monochromatic_z_flash",
+    "cosmic_ray_r_hit",
     "impossible_color_gz",
     "offcenter_geometric_triad",
 ]
@@ -199,6 +202,29 @@ def inject_anomaly(
         psf_r = render_moffat_psf((h, w), y0, x0, psf_fwhm_px[1])
         flux_r = flux_for_matched_filter_snr(target_snr, psf_r, float(sky_sigmas[1]))
         synthetic[:, :, 1] += flux_r * psf_r
+        fluxes = (0.0, flux_r, 0.0)
+
+    elif injection_class == "monochromatic_g_flash":
+        # Narrowband optical laser flash in g-band only, zero in r and z
+        psf_g = render_moffat_psf((h, w), y0, x0, psf_fwhm_px[0])
+        flux_g = flux_for_matched_filter_snr(target_snr, psf_g, float(sky_sigmas[0]))
+        synthetic[:, :, 0] += flux_g * psf_g
+        fluxes = (flux_g, 0.0, 0.0)
+
+    elif injection_class == "monochromatic_z_flash":
+        # Narrowband optical laser flash in z-band only, zero in g and r
+        psf_z = render_moffat_psf((h, w), y0, x0, psf_fwhm_px[2])
+        flux_z = flux_for_matched_filter_snr(target_snr, psf_z, float(sky_sigmas[2]))
+        synthetic[:, :, 2] += flux_z * psf_z
+        fluxes = (0.0, 0.0, flux_z)
+
+    elif injection_class == "cosmic_ray_r_hit":
+        # Sharp single-pixel detector cosmic ray in r-band (sub-seeing delta hit, zero in g and z)
+        # Scaled to exact target_snr under its own 1-pixel matched filter (norm = 1.0)
+        iy = int(np.clip(round(y0), 0, h - 1))
+        ix = int(np.clip(round(x0), 0, w - 1))
+        flux_r = float(target_snr * sky_sigmas[1])
+        synthetic[iy, ix, 1] += flux_r
         fluxes = (0.0, flux_r, 0.0)
 
     elif injection_class == "impossible_color_gz":

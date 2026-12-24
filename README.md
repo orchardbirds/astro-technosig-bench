@@ -2,7 +2,7 @@
 
 A controlled, physics-based synthetic injection and sensitivity benchmark for evaluating **optical technosignature & non-astrophysical anomaly detection** across astronomy and generalist vision foundation models.
 
-> **Paper Draft:** Read the full write-up with 95% bootstrap confidence intervals, methodology equations, and discussion in [**docs/paper.md**](docs/paper.md) (arXiv-ready LaTeX source in [**docs/paper.tex**](docs/paper.tex)).
+> **Full $N = 10{,}000$ OJA/arXiv Manuscript:** Download the compiled two-column journal PDF in [**docs/paper.pdf**](docs/paper.pdf), read the Markdown edition in [**docs/paper.md**](docs/paper.md), or inspect the LaTeX/BibTeX source in [**docs/paper.tex**](docs/paper.tex) and [**docs/references.bib**](docs/references.bib).
 
 ## Research Question
 

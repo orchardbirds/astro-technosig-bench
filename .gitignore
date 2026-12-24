@@ -20,6 +20,7 @@ data/
 cache/
 checkpoints/
 embeddings/
+embeddings_10k/
 outputs/
 results/
 *.npy
