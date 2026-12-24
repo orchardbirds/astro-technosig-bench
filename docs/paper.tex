@@ -12,6 +12,18 @@
 \usepackage[round,authoryear]{natbib}
 \usepackage[colorlinks=true,citecolor=blue!55!black,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 
+% Standard journal float-placement parameters so figures stay near their sections
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{3}
+
 % Standard ADS journal macros for OJA / AASTeX portability
 \newcommand{\aj}{AJ}
 \newcommand{\apj}{ApJ}
@@ -35,11 +47,7 @@ A Controlled Synthetic-Injection Benchmark Across the Specialization Ladder}
 \twocolumn[{
 \maketitle
 \begin{abstract}\small
-Pretrained astronomy foundation models---including AstroDINO, AstroCLIP, AION-1, and Zoobot---are increasingly used for unsupervised anomaly detection in wide-field optical surveys. Unlabeled survey evaluations show that multimodal astronomy models suppress artifact-heavy image tails while surfacing natural rarities such as lenses and active galactic nuclei. For optical technosignature discovery, however, this raises an untested risk: \emph{do the learned invariances of astronomy foundation models accidentally suppress non-astrophysical optical technosignatures alongside instrumental artifacts?}
-
-We introduce a linear-flux synthetic injection-recovery benchmark on $N = 10{,}000$ real multi-band ($g, r, z$) DESI Legacy Imaging Survey cutouts split into strictly disjoint reference ($7{,}000$), held-out background ($2{,}500$), and injection ($500$) sets. Injecting Moffat-PSF sources calibrated to typical DECaLS seeing with empirical sky and photon shot noise across signal-to-noise ratios (SNRs) of $15$--$250$, we test a stellar null control, monochromatic flashes ($g, r, z$), non-thermal impossible colors ($g+z$, $r=0$), geometric stellar triads, and single-pixel cosmic rays across a five-rung specialization ladder, an unsupervised classical photometric baseline, and a parameter-matched DINOv2-Large control.
-
-We isolate three failure modes and one remedy. First, contrastive spectrum alignment induces Central-Fiber Attention Tunnel Vision: AstroCLIP drops from $0.775$ to $0.499$ AUROC off-center ($34\,\mathrm{px}$) on impossible colors while peaking at the galaxy core ($0.624$ at $0\,\mathrm{px}$). Second, AION-1's discrete image tokenizer erases $73\%$--$85\%$ of pure-$g$ and pure-$r$ flashes prior to attention, while its unpooled tokens excel on spatial geometry ($0.900$ AUROC) yet miss point-source color anomalies. Third, global pooling dilutes localized anomalies below $\mathrm{SNR}=40$. Conversely, scoring AstroDINO's $12\times 12$ spatial patch tokens via PatchCore cosine $k$-NN with a saturation veto achieves $0.986$--$0.996$ AUROC ($89\%$--$97\%$ recall at $1\%$ FPR; $82\%$--$94\%$ at $0.2\%$ FPR) at $\mathrm{SNR}=100$--$250$ and automatically rejects single-pixel cosmic rays ($0.501$ AUROC), separating PSF-matched optical flashes from cosmic rays at $0.995$ AUROC---inverting generalist DINOv2 ($0.749$ on cosmic rays vs.\ $0.602$ on flashes).
+\noindent Pretrained astronomy foundation models---including AstroDINO, AstroCLIP, AION-1, and Zoobot---are increasingly used for unsupervised anomaly detection in wide-field optical surveys. Unlabeled survey evaluations show that multimodal astronomy models suppress artifact-heavy image tails while surfacing natural rarities such as lenses and active galactic nuclei, raising an untested question for optical technosignature discovery: do the learned invariances of astronomy foundation models accidentally suppress non-astrophysical optical technosignatures alongside instrumental artifacts? To answer this, we introduce a linear-flux synthetic injection-recovery benchmark on $N = 10{,}000$ real multi-band ($g, r, z$) DESI Legacy Imaging Survey cutouts split into strictly disjoint reference ($7{,}000$), held-out background ($2{,}500$), and injection ($500$) sets. Injecting Moffat-PSF sources calibrated to typical DECaLS seeing with empirical sky and photon shot noise across signal-to-noise ratios (SNRs) of $15$--$250$, we evaluate a stellar null control, monochromatic flashes ($g, r, z$), non-thermal impossible colors ($g+z$, $r=0$), geometric stellar triads, and single-pixel cosmic rays across a five-rung specialization ladder, an unsupervised classical photometric baseline, and a parameter-matched DINOv2-Large control. We isolate three failure modes and one remedy. First, contrastive spectrum alignment induces Central-Fiber Attention Tunnel Vision: AstroCLIP drops from $0.775$ to $0.499$ AUROC off-center ($34\,\mathrm{px}$) on impossible colors while peaking at the galaxy core ($0.624$ at $0\,\mathrm{px}$). Second, AION-1's discrete image tokenizer erases $73\%$--$85\%$ of pure-$g$ and pure-$r$ flashes prior to attention, while its unpooled tokens excel on spatial geometry ($0.900$ AUROC) yet miss point-source color anomalies. Third, global pooling dilutes localized anomalies below $\mathrm{SNR}=40$. Conversely, scoring AstroDINO's $12\times 12$ spatial patch tokens via PatchCore cosine $k$-NN with a saturation veto achieves $0.986$--$0.996$ AUROC ($89\%$--$97\%$ recall at $1\%$ FPR; $82\%$--$94\%$ at $0.2\%$ FPR) at $\mathrm{SNR}=100$--$250$ and automatically rejects single-pixel cosmic rays ($0.501$ AUROC), separating PSF-matched optical flashes from cosmic rays at $0.995$ AUROC---inverting generalist DINOv2 ($0.749$ on cosmic rays vs.\ $0.602$ on flashes).
 \end{abstract}
 \vspace{0.8em}
 }]
@@ -85,7 +93,7 @@ We add DECam coadd Poisson photon shot noise ($\mathrm{Var}(F_{\mathrm{pix}}) = 
 
 To guard against synthetic-rendering shortcut learning \citep{geirhos2020shortcut}, our main benchmark sweeps $\mathrm{SNR} \in \{15, 40, 100, 250\}$ at off-center radius $r = 34\,\mathrm{px}$ across four primary classes (Figure~\ref{fig:snr}), supplemented by three targeted ablation classes:
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig0_snr_sweep_cutouts.pdf}
 \caption{Linear-flux DECaLS synthetic injection SNR sweep ($15, 40, 100, 250$) at $r = 34\,\mathrm{px}$ across the empirical stellar control (\texttt{null\_star}) and three orthogonal technosignature classes, rendered via Lupton arcsinh RGB visualization \citep{lupton2004rgb}. Yellow dashed circles mark ground-truth injection sites.}
@@ -114,7 +122,7 @@ We evaluate every model along four axes. First, paired signal survival ($\Delta 
 
 Figure~\ref{fig:auroc} and Table~\ref{tab:global} summarize global embedding retrieval across the full $N = 10{,}000$ strictly disjoint split at $\mathrm{SNR} = 250$ ($r = 34\,\mathrm{px}$). Three overarching behaviors emerge. First, moving from AstroDINO to AstroCLIP---while holding the ViT-L/12 backbone and \texttt{ToRGB} preprocessing identical---collapses off-center \texttt{impossible\_color\_gz} AUROC by $-0.276$, from $0.775$ $[0.749, 0.798]$ ($30\%$ $\mathrm{TPR@1\%FPR}$, $15\%$ $\mathrm{TPR@0.2\%FPR}$) to $0.499$ $[0.471, 0.527]$ ($0\%$ $\mathrm{TPR@1\%FPR}$), and drops \texttt{monochromatic\_r\_flash} from $0.621$ to $0.471$ while shrinking $\Delta z_{\mathrm{ratio}}$ on impossible colors from $4.23\times$ to $0.89\times$. Second, Isolation Forest \citep{liu2008iforest} systematically underperforms cosine $k$-NN \citep{sun2022knn} across every model (for example, AstroDINO \texttt{impossible\_color\_gz}: $0.610$ vs.\ $0.775$; DINOv2 \texttt{monochromatic\_r\_flash}: $0.598$ vs.\ $0.671$; AstroCLIP across all anomaly classes: $0.468\text{--}0.494$), consistent with axis-aligned tree splits degrading in high-dimensional embedding manifolds. Third, global pooling fails badly at low SNR and strict FPR: at $\mathrm{SNR} \le 40$, every global model remains near chance ($0.47\text{--}0.54$ AUROC), and even at $\mathrm{SNR} = 250$, no global model exceeds $2\%$ $\mathrm{TPR@1\%FPR}$ on \texttt{monochromatic\_r\_flash} (Figure~\ref{fig:deltaz}).
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_specialization_ladder_auroc.pdf}
 \caption{Anomaly detection AUROC versus matched-filter injected SNR on the $N = 10{,}000$ strictly disjoint split ($N_{\mathrm{ref}} = 7{,}000$, $N_{\mathrm{bg}} = 2{,}500$, $N_{\mathrm{inj}} = 500$ per cell, $r = 34\,\mathrm{px}$). Solid circles denote global embeddings ($k$-NN cosine, $k=10$), dashed triangles denote PatchCore spatial-token scoring ($42{,}000$-patch bank, $k=5$), and dash-dot crosses denote the unsupervised classical photometric color-simplex baseline ($137{,}690$ reference peaks).}
@@ -142,7 +150,7 @@ Model (Rung) & \texttt{null\_star} & \texttt{r\_flash} [95\% CI] & \texttt{impos
 \end{tabular}
 \end{table*}
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_signal_survival_delta_z.pdf}
 \caption{Normalized paired embedding shift $\Delta z$ (median cosine distance between unmodified and injected cutout divided by median reference pairwise distance) across the five global models on $N_{\mathrm{inj}} = 500$ pairs per cell.}
@@ -194,9 +202,9 @@ The remaining four patch models expose sharp architectural trade-offs. Matching 
 
 Finally, AstroDINO (Patch) exhibits tight hyperparameter and random-seed stability on the $N = 10{,}000$ split: sweeping nearest-neighbor count across $k \in \{1, 5, 10, 20\}$ changes \texttt{r\_flash} $\mathrm{SNR}=100$ AUROC by less than $0.0012$ ($0.9792, 0.9803, 0.9800, 0.9791$), and building three independent $42{,}000$-patch memory banks (seeds $42, 137, 2026$) yields standard deviations of only $\pm 0.0039$ ($\mathrm{SNR}=40$), $\pm 0.0003$ ($\mathrm{SNR}=100$), and $\pm 0.0008$ ($\mathrm{SNR}=250$) on \texttt{r\_flash}, and $\pm 0.0002, \pm 0.0038, \pm 0.0013$ on \texttt{impossible\_color\_gz}.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/fig6_patch_heatmaps_astrodino.pdf}
+\includegraphics[height=0.45\textheight,width=\columnwidth,keepaspectratio]{figures/fig6_patch_heatmaps_astrodino.pdf}
 \caption{Qualitative AstroDINO (Patch) spatial anomaly heatmaps on injected DECaLS cutouts, showing accurate localization (cyan crosshairs within $16\,\mathrm{px}$) at $\mathrm{SNR} = 40$ and $100$ while suppressing the central host galaxy.}
 \label{fig:heatmaps}
 \end{figure}
@@ -205,7 +213,7 @@ Finally, AstroDINO (Patch) exhibits tight hyperparameter and random-seed stabili
 
 To map spatial blind spots continuously rather than at two isolated offsets, we evaluated all five global models plus AstroDINO (Patch) and AION-1 Base (Patch) across seven radial offsets $r \in \{0, 8, 16, 24, 34, 46, 56\}\,\mathrm{px}$ at $\mathrm{SNR}=250$ ($N_{\mathrm{inj}} = 250$ per radius; Figure~\ref{fig:radial}).
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_radial_sensitivity_profile.pdf}
 \caption{Continuous radial sensitivity profile ($r = 0$ to $56\,\mathrm{px}$ from the central galaxy core, $\mathrm{SNR} = 250$, $N_{\mathrm{inj}} = 250$ per radius). Dotted vertical lines mark the DESI $0.75''$ ($2.86\,\mathrm{px}$) optical fiber radius and the $48\,\mathrm{px}$ half-width of AION-1's $96\times 96$ \texttt{ImageCodec} field of view.}
@@ -219,7 +227,7 @@ Figure~\ref{fig:radial} reveals four distinct radial signatures tied directly to
 
 A central concern for practical optical SETI deployment is whether an anomaly detector generalizes across filter bands and whether it distinguishes genuine seeing-matched astronomical point sources from single-pixel detector cosmic rays. Table~\ref{tab:multiband} and Figure~\ref{fig:multiband} report sensitivity across pure-$g$, pure-$r$, and pure-$z$ Moffat-PSF flashes alongside SNR-matched single-pixel $r$-band cosmic rays (\texttt{cosmic\_ray\_r\_hit}) at $\mathrm{SNR} = 40, 100,$ and $250$ ($N_{\mathrm{inj}} = 250$).
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_multiband_and_cosmic_ray.pdf}
 \caption{(a) PatchCore and classical color-simplex AUROC across pure-$g$, pure-$r$, and pure-$z$ Moffat-PSF narrowband flashes versus SNR-matched 1-pixel $r$-band cosmic rays ($\mathrm{SNR} = 250$, $r = 34\,\mathrm{px}$). (b) Direct discrimination AUROC separating Moffat-PSF \texttt{monochromatic\_r\_flash} from 1-pixel \texttt{cosmic\_ray\_r\_hit} across SNR; values below $0.50$ indicate a detector that flags cosmic rays more strongly than seeing-matched optical flashes.}
@@ -250,7 +258,7 @@ Two findings stand out. First, AstroDINO (Patch) maintains strong sensitivity ac
 
 To diagnose AION-1's weak performance on narrowband flashes across bands, we encoded and decoded $50$ paired cutouts per class at $\mathrm{SNR} = 40, 100,$ and $250$ through AION-1's discrete \texttt{ImageCodec} (Figure~\ref{fig:aion}) and measured projected aperture flux survival and 3-band color cosine fidelity within a $6\,\mathrm{px}$ radius.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig5_aion_codec_erasure.pdf}
 \caption{AION-1 discrete \texttt{ImageCodec} signal survival audit ($96\times 96$ FOV, $N = 50$ pairs per class, $\mathrm{SNR} = 250$). The discrete quantizer erases $100\%$ of 1-pixel cosmic rays, $79\%$ of pure-$g$ flashes, and $80\%$ of pure-$r$ flashes while preserving $z$-band dropouts and \texttt{impossible\_color\_gz}.}
@@ -268,7 +276,6 @@ For practical survey deployment, three design principles follow directly from th
 
 Several limitations motivate future extensions. First, we evaluated AstroCLIP's image encoder unimodally to reflect wide-field imaging surveys where optical spectra exist for fewer than $1\%$ of imaged objects. When a paired DESI spectrum is available for the central target, cross-modal image--spectrum misalignment ($1 - \cos(z_{\mathrm{img}}, z_{\mathrm{spec}})$) may provide additional sensitivity to on-galaxy ($0\,\mathrm{px}$) nuclear anomalies; however, because AstroCLIP's image embedding shifts $11.9\times\text{--}13.6\times$ less off-center than at $0\,\mathrm{px}$, cross-modal scoring cannot overcome Central-Fiber Attention Tunnel Vision in the outer field. Second, because DECaLS $g, r,$ and $z$ exposures are often acquired on separate nights \citep{dey2019decals}, moving Solar System asteroids produce single-band point sources in coadded images that visually mimic monochromatic flashes; operational optical SETI pipelines must pair AstroDINO (Patch) triage with single-exposure verification and Minor Planet Center ephemeris cross-matching. Third, extending this linear-flux injection benchmark to six-band ($ugrizy$) Rubin/LSST coadds and multi-epoch difference cutouts \citep{ivezic2019lsst,davenport2025iso}---directly auditing upstream real/bogus CNNs \citep{duev2019braai} and autoregressive backbones such as AstroPT \citep{smith2024astropt}---is a natural next step toward quantitative upper limits in next-generation optical technosignature surveys.
 
-\clearpage
 \section*{Acknowledgments}
 This work uses imaging and spectroscopic data products from the DESI Legacy Imaging Surveys and the Dark Energy Spectroscopic Instrument (DESI), distributed via the public \texttt{EiffL/AstroCLIP} benchmark dataset \citep{parker2024astroclip}. The Legacy Surveys consist of three individual and complementary projects: the Dark Energy Camera Legacy Survey (DECaLS; Proposal ID \#2014B-0404; PIs: David Schlegel and Arjun Dey), the Beijing-Arizona Sky Survey (BASS; NOAO Prop.\ ID \#2015A-0801; PIs: Zhou Xu and Xiaohui Fan), and the Mayall $z$-band Legacy Survey (MzLS; Prop.\ ID \#2016A-0453; PI: Arjun Dey). DECaLS, BASS, and MzLS together include data obtained, respectively, at the Blanco telescope, Cerro Tololo Inter-American Observatory, NSF's NOIRLab; the Bok telescope, Steward Observatory, University of Arizona; and the Mayall telescope, Kitt Peak National Observatory, NOIRLab. The Legacy Surveys project is honored to be permitted to conduct astronomical research on Iolkam Du'ag (Kitt Peak), a mountain with particular significance to the Tohono O'odham Nation. DESI is supported by the U.S.\ Department of Energy, Office of Science, Office of High-Energy Physics, under Contract No.\ DE-AC02-05CH11231, and by the National Energy Research Scientific Computing Center, a DOE Office of Science User Facility under the same contract.
 
