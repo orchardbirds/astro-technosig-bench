@@ -1,4 +1,4 @@
-# Do Astronomy Foundation Models Suppress Optical Technosignatures? A Controlled Synthetic-Injection Benchmark Across the Specialization Ladder
+# Optical Technosignature Blind Spots in Pretrained Astronomy Foundation Models
 
 Author: Daniel Timbrell  
 Affiliation: Independent Researcher (dantimbrell@gmail.com)  
