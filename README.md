@@ -1,11 +1,13 @@
 # astro-technosig-bench
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25708319.svg)](https://doi.org/10.5281/zenodo.25708319)
+
 **Optical Technosignature Blind Spots in Pretrained Astronomy Foundation Models**
 
 A controlled, linear-flux synthetic injection-recovery benchmark ($N = 10{,}000$ real DECaLS cutouts) evaluating optical technosignature and non-astrophysical anomaly detection across pretrained astronomy and generalist vision foundation models.
 
 > **Manuscript & Submission Package:** Download the compiled two-column journal PDF in [**docs/paper.pdf**](docs/paper.pdf), read the Markdown edition in [**docs/paper.md**](docs/paper.md), or inspect the LaTeX/BibTeX source in [**docs/paper.tex**](docs/paper.tex), [**docs/references.bib**](docs/references.bib), and [**docs/arxiv_submission.tar.gz**](docs/arxiv_submission.tar.gz).  
-> **Author:** Daniel Timbrell ([ORCID: 0009-0003-6718-7455](https://orcid.org/0009-0003-6718-7455))
+> **Author:** Daniel Timbrell ([ORCID: 0009-0003-6718-7455](https://orcid.org/0009-0003-6718-7455)) · **Archival Release:** [`v1.0.0` (DOI: 10.5281/zenodo.25708319)](https://doi.org/10.5281/zenodo.25708319)
 
 ---
 
@@ -142,6 +144,7 @@ If you use this benchmark or code in your research, please cite:
   author  = {Timbrell, Daniel},
   title   = {Optical Technosignature Blind Spots in Pretrained Astronomy Foundation Models},
   year    = {2026},
+  doi     = {10.5281/zenodo.25708319},
   url     = {https://github.com/orchardbirds/astro-technosig-bench}
 }
 ```

@@ -181,7 +181,7 @@ This work uses imaging and spectroscopic data products from the DESI Legacy Imag
 
 ## Software and Data Availability
 
-This research made use of NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), scikit-learn (Pedregosa et al., 2011), PyTorch (Paszke et al., 2019), timm (Wightman, 2019), and Matplotlib (Hunter, 2007). All benchmark code, deterministic injection seeds, evaluation scripts, and plotting scripts are publicly available under an open-source license at https://github.com/orchardbirds/astro-technosig-bench. All pretrained model checkpoints and DECaLS cutouts are publicly hosted on Hugging Face (`EiffL/AstroCLIP`, `polymathic-ai/astrodino`, `polymathic-ai/astroclip`, `polymathic-ai/aion-base`, and `mwalmsley/zoobot-encoder-convnext_nano`).
+This research made use of NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), scikit-learn (Pedregosa et al., 2011), PyTorch (Paszke et al., 2019), timm (Wightman, 2019), and Matplotlib (Hunter, 2007). All benchmark code, deterministic injection seeds, evaluation scripts, and plotting scripts are publicly available under an open-source license at https://github.com/orchardbirds/astro-technosig-bench and permanently archived on Zenodo (doi:10.5281/zenodo.25708319). All pretrained model checkpoints and DECaLS cutouts are publicly hosted on Hugging Face (`EiffL/AstroCLIP`, `polymathic-ai/astrodino`, `polymathic-ai/astroclip`, `polymathic-ai/aion-base`, and `mwalmsley/zoobot-encoder-convnext_nano`).
 
 ---
 
