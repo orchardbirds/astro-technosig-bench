@@ -1,6 +1,6 @@
 # Optical Technosignature Blind Spots in Pretrained Astronomy Foundation Models
 
-Author: Daniel Timbrell  
+Author: Daniel Timbrell (ORCID: [0009-0003-6718-7455](https://orcid.org/0009-0003-6718-7455))  
 Affiliation: Independent Researcher (dantimbrell@gmail.com)  
 Code & Reproducibility: [github.com/orchardbirds/astro-technosig-bench](https://github.com/orchardbirds/astro-technosig-bench)  
 Date: December 2026
